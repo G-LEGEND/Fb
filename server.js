@@ -7,6 +7,7 @@ require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const SITE_URL = process.env.SITE_URL || 'https://fbworldwide.com';
 const DB_FILE = path.join(__dirname, 'db.json');
 const VIEWS_DIR = path.join(__dirname, 'views');
 
@@ -214,7 +215,7 @@ app.post('/api/admin/approve/:id', async (req, res) => {
         ${routeLines ? `<p style="margin-top:12px;"><b>Scheduled Border Checkpoints:</b></p><ul>${routeLines}</ul>` : ''}
         <p style="margin-top:14px;">You can track every movement live on our website using your tracking number above.</p>`,
       ctaText: 'Track Your Shipment Live',
-      ctaUrl: `http://localhost:${PORT}/track`
+      ctaUrl: `${SITE_URL}/track`
     })
   );
 
@@ -268,7 +269,7 @@ app.post('/api/admin/send-email/:id', async (req, res) => {
       subtitle: 'Here is the latest message from our FB Worldwide Express team:',
       bodyHtml: `<div style="background:#f7fbfb;border-left:4px solid #0d3b3e;padding:14px;white-space:pre-wrap;">${customMessage}</div>`,
       ctaText: 'View Live Tracking',
-      ctaUrl: `http://localhost:${PORT}/track`
+      ctaUrl: `${SITE_URL}/track`
     })
   );
 
