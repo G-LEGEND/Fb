@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.png">
+<style>
+  :root { --navy:#0d3b3e; --red:#e05a00; --lightblue:#e0f2f1; --gold:#f2b705; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:Arial, Helvetica, sans-serif; }
+  body { background:#f0f4fa; color:#111; }
+
+  /* Login Gate */
+  #loginGate {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:var(--navy); padding:20px;
+  }
+  .login-card {
+    background:#fff; padding:34px 28px; border-radius:6px; width:100%; max-width:380px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.35); text-align:center;
+  }
+  .login-card h2 { color:var(--navy); margin-bottom:8px; }
+  .login-card p { font-size:13px; color:#555; margin-bottom:18px; }
+  .login-card input {
+    width:100%; padding:12px; border:1px solid #ccc; border-radius:4px; font-size:15px; margin-bottom:12px;
+  }
+  .login-card button {
+    width:100%; padding:12px; background:var(--red); color:#fff; border:none; font-weight:bold; font-size:15px; cursor:pointer;
+  }
+  #loginErr { color:red; font-size:13px; margin-top:10px; font-weight:bold; }
+
+  /* Dashboard */
+  #dashboard { display:none; padding-bottom:60px; }
+  .admin-header {
+    background:var(--navy); color:#fff; padding:16px 22px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+  }
+  .admin-header h1 { font-size:19px; }
+  .admin-header a { color:#fff; text-decoration:none; font-size:14px; font-weight:bold; }
+  .container { max-width:1100px; margin:24px auto; padding:0 16px; }
+
+  .ship-card {
+    background:#fff; border-radius:6px; padding:20px; margin-bottom:20px;
+    border-left:5px solid var(--gold); box-shadow:0 2px 10px rgba(0,0,0,0.07);
+  }
+  .ship-card.approved { border-left-color:#1a9c3e; }
+  .ship-card h3 { color:var(--navy); margin-bottom:6px; }
+  .meta { font-size:13.5px; line-height:1.6; color:#333; margin-bottom:12px; }
+  .meta b { color:var(--navy); }
+
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+  label { display:block; font-size:12px; font-weight:bold; color:var(--navy); margin-bottom:4px; }
+  input, select, textarea {
+    width:100%; padding:9px; border:1px solid #ccc; border-radius:4px; font-size:13.5px;
+  }
+  .btn {
+    background:var(--red); color:#fff; border:none; padding:10px 16px;
+    font-weight:bold; font-size:13px; cursor:pointer; border-radius:3px; margin-top:8px;
+  }
+  .btn-blue { background:var(--navy); }
+  .btn-green { background:#1a9c3e; }
+  .btn-sm { padding:6px 10px; font-size:12px; }
+
+  .checkpoint-row {
+    display:flex; gap:8px; align-items:center; background:#f7f9fc; padding:8px;
+    border-left:3px solid var(--navy); margin-top:6px; font-size:13px; flex-wrap:wrap;
+  }
+  .checkpoint-row span { flex:1; min-width:140px; }
+  .checkpoint-row button { background:#e05a00; color:#fff; border:none; padding:4px 8px; cursor:pointer; font-size:11px; }
+
+  .code-box {
+    background:#0d3b3e; color:#f2b705; padding:14px; font-family:monospace;
+    font-size:14px; border-radius:4px; margin-top:10px; word-break:break-all;
+  }
+  .msg-box {
+    width:100%; padding:10px; border:1px solid #0d3b3e; border-radius:4px;
+    margin-top:8px; font-size:13px; min-height:95px;
+  }
+  .action-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .status-pill {
+    display:inline-block; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold;
+    background:#fff3cd; color:#856404; margin-left:8px;
+  }
+  .status-pill.ok { background:#d4edda; color:#155724; }
+
+  @media(max-width:700px) { .grid-2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+  <!-- LOGIN GATE -->
+  <div id="loginGate">
+    <div class="login-card">
+      <h2>FB Worldwide Admin</h2>
+      <p>Enter admin password to continue</p>
+      <input type="password" id="adminPass" placeholder="Password" onkeydown="if(event.key==='Enter')tryLogin()">
+      <button onclick="tryLogin()">Unlock Dashboard</button>
+      <div id="loginErr"></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+    <div class="admin-header">
+      <h1>FB Worldwide Express — Admin Control</h1>
+      <div>
+        <a href="/" style="margin-right:16px;">View Website</a>
+        <a href="#" onclick="logout()">Lock</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <h2 style="color:var(--navy);margin:14px 0 18px;">Shipment Requests &amp; Tracking Control</h2>
+      <div id="list">Loading shipments...</div>
+    </div>
+  </div>
+
+<script>
+  const ADMIN_PASS = 'G-legend001';
+
+  function tryLogin() {
+    const val = document.getElementById('adminPass').value;
+    if (val === ADMIN_PASS) {
+      sessionStorage.setItem('fbw_admin_auth', 'yes');
+      showDashboard();
+    } else {
+      document.getElementById('loginErr').textContent = 'Incorrect password.';
+    }
+  }
+  function logout() {
+    sessionStorage.removeItem('fbw_admin_auth');
+    location.reload();
+  }
+  function showDashboard() {
+    document.getElementById('loginGate').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    loadShipments();
+  }
+  if (sessionStorage.getItem('fbw_admin_auth') === 'yes') {
+    showDashboard();
+  }
+
+  function formatDT(iso) {
+    if (!iso) return 'Not set';
+    const d = new Date(iso);
+    return d.toLocaleString();
+  }
+
+  async function loadShipments() {
+    const res = await fetch('/api/admin/shipments');
+    const data = await res.json();
+    const list = document.getElementById('list');
+    if (!data.length) {
+      list.innerHTML = '<div class="ship-card">No shipment requests yet.</div>';
+      return;
+    }
+
+    list.innerHTML = data.slice().reverse().map(s => {
+      const isApproved = !!s.trackingNumber;
+      const checkpointsHtml = (s.checkpoints || []).map((cp, idx) => `
+        <div class="checkpoint-row">
+          <span><b>${cp.location}</b> — ${formatDT(cp.time)}</span>
+          <button onclick="deleteCheckpoint('${s.id}', ${idx})">Remove</button>
+        </div>`).join('') || '<p style="font-size:13px;color:#666;margin-top:6px;">No border checkpoints added yet.</p>';
+
+      const autoMsg = s.generatedMessage || `Hello ${s.name}, your shipment (${s.trackingNumber || 'PENDING'}) has been approved. Track live: http://localhost:3000/track`;
+
+      return `
+      <div class="ship-card ${isApproved ? 'approved' : ''}">
+        <h3>${s.name} <small style="color:#666;font-weight:normal;">(${s.id})</small>
+          <span class="status-pill ${isApproved ? 'ok' : ''}">${s.status}</span>
+        </h3>
+        <div class="meta">
+          <b>Shipper:</b> ${s.name} | <b>Email:</b> ${s.email} | <b>Phone:</b> ${s.phone || 'N/A'}<br>
+          <b>Pickup:</b> ${s.pickup || 'N/A'}<br>
+          <b>Consignee:</b> ${s.rName || 'N/A'} | <b>Phone:</b> ${s.rPhone || 'N/A'} | <b>Delivery:</b> ${s.delivery || 'N/A'}<br>
+          <b>Goods:</b> ${s.goods} | <b>Packages:</b> ${s.packages || 'N/A'} | <b>Weight:</b> ${s.weight || 'N/A'} | <b>Dim:</b> ${s.dimensions || 'N/A'}<br>
+          <b>Declared Value:</b> ${s.value || 'N/A'} | <b>Cargo Type:</b> ${s.cargoType || 'General'} | <b>Service:</b> ${s.serviceType || 'Air Freight'}<br>
+          <b>Payer:</b> ${s.payer || 'Sender'} | <b>Insurance:</b> ${s.insurance || 'No'} | <b>Notes:</b> ${s.instructions || 'None'}<br>
+          ${s.trackingNumber ? `<b>Tracking #:</b> <span style="color:#e05a00;font-size:16px;">${s.trackingNumber}</span> | ` : ''}
+          <b>Pickup Date:</b> ${formatDT(s.pickupDate)} | <b>Total Delivery:</b> ${formatDT(s.totalDeliveryDate)}
+        </div>
+
+        ${!isApproved ? `
+          <div class="grid-2">
+            <div><label>Pickup Date &amp; Time</label><input type="datetime-local" id="pick-${s.id}"></div>
+            <div><label>Total Delivery Date &amp; Time</label><input type="datetime-local" id="deliv-${s.id}"></div>
+          </div>
+          <button class="btn" onclick="approveAndGenerate('${s.id}')">Approve &amp; Generate Tracking Code</button>
+        ` : `
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid #eee;">
+            <h4 style="color:var(--navy);font-size:15px;margin-bottom:6px;">Border-by-Border Route / Movement</h4>
+            ${checkpointsHtml}
+
+            <div class="grid-2" style="margin-top:10px;">
+              <div><label>Border / Location Name</label><input type="text" id="loc-${s.id}" placeholder="e.g. Lagos Port / Canada Border"></div>
+              <div><label>Date &amp; Time Arrival</label><input type="datetime-local" id="time-${s.id}"></div>
+            </div>
+            <button class="btn btn-blue btn-sm" onclick="addCheckpoint('${s.id}')">Add Border Checkpoint</button>
+
+            <div style="margin-top:14px;">
+              <label>Generated Code &amp; Tracking Message (Edit or Copy)</label>
+              <div class="code-box">${s.trackingNumber}</div>
+              <textarea class="msg-box" id="msg-${s.id}">${autoMsg}</textarea>
+              <div class="action-row">
+                <button class="btn btn-green btn-sm" onclick="sendAutoEmail('${s.id}')">Send Automatically</button>
+                <button class="btn btn-sm" onclick="copyCode('${s.trackingNumber}')">Copy Tracking Code</button>
+                <button class="btn btn-blue btn-sm" onclick="copyMessage('${s.id}')">Copy Message</button>
+                <button class="btn btn-blue btn-sm" onclick="saveCustomMessage('${s.id}')">Save Edited Message</button>
+              </div>
+            </div>
+          </div>
+        `}
+      </div>`;
+    }).join('');
+  }
+
+  async function approveAndGenerate(id) {
+    const pickupDate = document.getElementById('pick-' + id).value;
+    const totalDeliveryDate = document.getElementById('deliv-' + id).value;
+    const res = await fetch('/api/admin/approve/' + id, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pickupDate, totalDeliveryDate })
+    });
+    const data = await res.json();
+    alert('Tracking number generated: ' + (data.shipment ? data.shipment.trackingNumber : ''));
+    loadShipments();
+  }
+
+  async function addCheckpoint(id) {
+    const location = document.getElementById('loc-' + id).value.trim();
+    const time = document.getElementById('time-' + id).value;
+    if (!location || !time) return alert('Enter both border location and time.');
+    await fetch('/api/admin/checkpoint/' + id, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ location, time })
+    });
+    loadShipments();
+  }
+
+  async function deleteCheckpoint(id, idx) {
+    await fetch('/api/admin/checkpoint/' + id + '/' + idx, { method: 'DELETE' });
+    loadShipments();
+  }
+
+  async function sendAutoEmail(id) {
+    const customMsg = document.getElementById('msg-' + id).value;
+    const res = await fetch('/api/admin/send-email/' + id, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: customMsg })
+    });
+    const data = await res.json();
+    alert(data.message || 'Sent!');
+  }
+
+  async function saveCustomMessage(id) {
+    const customMsg = document.getElementById('msg-' + id).value;
+    await fetch('/api/admin/message/' + id, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: customMsg })
+    });
+    alert('Custom message saved.');
+  }
+
+  function copyCode(code) {
+    navigator.clipboard.writeText(code);
+    alert('Tracking code copied: ' + code);
+  }
+  function copyMessage(id) {
+    const txt = document.getElementById('msg-' + id).value;
+    navigator.clipboard.writeText(txt);
+    alert('Message copied to clipboard.');
+  }
+</script>
+</body>
+</html>

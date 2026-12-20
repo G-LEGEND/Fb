@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - FB Worldwide Express Delivery</title>
+<link rel="icon" href="/favicon.png">
+<style>
+  :root {
+    --navy: #0d3b3e;
+    --red: #e05a00;
+    --accent: #f2b705;
+    --lightblue: #e0f2f1;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:Arial, Helvetica, sans-serif; }
+  body { color:#111; background:#fff; overflow-x:hidden; }
+
+  .topbar { background:var(--red); color:#fff; text-align:center; padding:10px; font-size:14px; }
+  header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 22px; background:#fff; position:sticky; top:0; z-index:300;
+    border-bottom:1px solid #eee;
+  }
+  header img { height:56px; object-fit:contain; cursor:pointer; }
+  .hamburger {
+    width:32px; height:24px; background:none; border:none; cursor:pointer;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .hamburger span { height:3px; width:100%; background:var(--navy); border-radius:2px; }
+
+  .about-hero { background:var(--lightblue); padding:40px 22px 44px; }
+  .about-hero h1 { color:var(--navy); font-size:32px; line-height:1.2; margin-bottom:16px; max-width:600px; }
+  .about-hero p { font-size:18px; line-height:1.6; color:#111; max-width:600px; margin-bottom:14px; }
+
+  /* 3-Picture Slider */
+  .carousel-wrap { position:relative; margin:26px 16px 36px; overflow:hidden; }
+  .carousel-track { display:flex; transition:transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+  .slide { min-width:100%; position:relative; height:310px; background-size:cover; background-position:center; box-shadow:0 6px 18px rgba(0,0,0,0.15); }
+  .slide::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.68), rgba(0,0,0,0.05)); }
+  .slide-caption { position:absolute; left:22px; bottom:22px; color:#fff; z-index:2; max-width:80%; }
+  .slide-caption h3 { font-size:20px; margin-bottom:6px; }
+  .slide-caption p { font-size:14px; line-height:1.45; }
+  .carousel-btn {
+    position:absolute; right:14px; top:50%; transform:translateY(-50%);
+    width:42px; height:42px; border-radius:50%; border:none;
+    background:var(--navy); cursor:pointer; z-index:3;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .carousel-btn svg { width:18px; height:18px; stroke:#fff; stroke-width:2.5; fill:none; }
+
+  /* Expanded Difference section */
+  .difference { padding:38px 22px 50px; max-width:1000px; margin:auto; }
+  .difference h2 { color:var(--navy); font-size:29px; line-height:1.25; margin-bottom:14px; }
+  .difference > p { font-size:16px; line-height:1.65; margin-bottom:16px; max-width:780px; }
+  .difference .highlight-box {
+    background:var(--lightblue); border-left:4px solid var(--red);
+    padding:18px 20px; margin:20px 0 34px; font-size:15.5px; line-height:1.6;
+  }
+  .icon-grid { display:grid; grid-template-columns:1fr 1fr; gap:34px 24px; }
+  .icon-card svg { width:54px; height:54px; stroke:var(--red); fill:none; stroke-width:2; margin-bottom:14px; }
+  .icon-card h4 { color:var(--navy); font-size:16px; margin-bottom:8px; }
+  .icon-card p { font-size:14px; line-height:1.6; color:#333; }
+
+  /* Trust stats strip */
+  .stats-strip {
+    background:var(--navy); color:#fff; padding:34px 22px;
+  }
+  .stats-inner {
+    max-width:1000px; margin:auto; display:grid;
+    grid-template-columns:repeat(4,1fr); gap:20px; text-align:center;
+  }
+  .stat-num { font-size:32px; font-weight:bold; color:var(--accent); margin-bottom:6px; }
+  .stat-label { font-size:13px; letter-spacing:0.4px; color:#e0f2f1; }
+
+  @media(max-width:780px) {
+    .icon-grid, .stats-inner { grid-template-columns:1fr 1fr; }
+    .about-hero h1 { font-size:27px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">FB Worldwide Express Delivery — Fast • Safe • Reliable • On Time</div>
+
+  <header>
+    <img src="/images/logo.png" alt="FB Worldwide Express Delivery" onclick="location.href='/'">
+    <button class="hamburger" onclick="location.href='/'">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- LIGHT BLUE INTRO -->
+  <section class="about-hero">
+    <h1>World-class at cross-border logistics.</h1>
+    <p>At <b>FB Worldwide Express Delivery</b>, we attribute our success to one guiding principle: laser-focused commitment to excellence in express logistics across borders and around the world.</p>
+    <p>With <b>8 years of proven experience</b>, we have built a reliable global shipping network connecting businesses, eCommerce sellers, and individuals with fast, transparent, and secure delivery solutions.</p>
+  </section>
+
+  <!-- 3 PICTURE SLIDER -->
+  <div class="carousel-wrap">
+    <div class="carousel-track" id="track">
+      <div class="slide" style="background-image:url('/images/about1.jpg');">
+        <div class="slide-caption">
+          <h3>The FB Worldwide Legacy</h3>
+          <p>8 years of trusted express logistics — providing reliable wholesale shipping services to, from, and across global destinations.</p>
+        </div>
+      </div>
+      <div class="slide" style="background-image:url('/images/about2.jpg');">
+        <div class="slide-caption">
+          <h3>Global Freight Network</h3>
+          <p>Seamless air, ocean, and road delivery backed by real-time tracking and licensed customs expertise.</p>
+        </div>
+      </div>
+      <div class="slide" style="background-image:url('/images/about3.jpg');">
+        <div class="slide-caption">
+          <h3>Dedicated to Every Parcel</h3>
+          <p>Fast • Safe • Reliable • On Time — every shipment is handled with precision from pickup to final delivery.</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-btn" onclick="nextSlide()" aria-label="Next slide">
+      <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+    </button>
+  </div>
+
+  <!-- DIFFERENCE + 2x2 SVG ICONS (Expanded write-up) -->
+  <section class="difference">
+    <h2>Experience the neutral, wholesale difference.</h2>
+    <p>At <b>FB Worldwide Express Delivery</b>, we work closely with customs authorities and border agencies to maintain full compliance and smooth clearance for every shipment. Over the past 8 years, we have refined our operations to eliminate bottlenecks, reduce clearance delays, and give our clients a genuine competitive advantage in international trade.</p>
+    <p>We do not just move cargo — we manage your entire supply chain with transparency, real-time visibility, and a dedicated team that stands behind every booking. Whether you are shipping a single urgent parcel or managing bulk commercial freight, our wholesale approach means you always get reliable service at fair, transparent rates.</p>
+
+    <div class="highlight-box">
+      <b>Our 8-Year Track Record:</b> Thousands of successful deliveries across air, ocean, and road networks, backed by licensed customs brokers, bonded facilities, and 24/7 shipment monitoring.
+    </div>
+
+    <div class="icon-grid">
+      <div class="icon-card">
+        <svg viewBox="0 0 64 64">
+          <path d="M8 36h12v14H8z" stroke-linejoin="round"/>
+          <path d="M20 38l10-6h12a4 4 0 0 1 0 8H32" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 32V18h14v10" stroke-linejoin="round"/>
+          <path d="M28 22h14M35 18v10" stroke-linecap="round"/>
+        </svg>
+        <h4>Neutral and Independent Service</h4>
+        <p>We operate as a confidential, independent logistics provider — giving your business the freedom to expand globally according to plan. With 8 years of experience, our clients trust us to remain neutral, reliable, and fully focused on their shipping goals without bias.</p>
+      </div>
+
+      <div class="icon-card">
+        <svg viewBox="0 0 64 64">
+          <path d="M10 28L32 12l22 16v24H10z" stroke-linejoin="round"/>
+          <path d="M24 52V36h16v16" stroke-linejoin="round"/>
+          <path d="M28 36v16M36 36v16M24 42h16" stroke-linecap="round"/>
+        </svg>
+        <h4>Bonded Warehouses at Strategic Ports</h4>
+        <p>With import/export infrastructure at strategic hubs, we provide expedient tendering, secure storage, retrieval, or direct delivery. Our bonded warehouses help you avoid costly airport terminal storage fees and keep your cargo moving safely and efficiently.</p>
+      </div>
+
+      <div class="icon-card">
+        <svg viewBox="0 0 64 64">
+          <path d="M32 10a16 16 0 0 0-10 28c2 2 3 4 3 6h14c0-2 1-4 3-6a16 16 0 0 0-10-28z" stroke-linejoin="round"/>
+          <path d="M27 50h10M29 55h6" stroke-linecap="round"/>
+          <path d="M27 30l4 4 7-8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 4v2M14 12l2 2M50 12l-2 2M8 28h2M54 28h2" stroke-linecap="round"/>
+        </svg>
+        <h4>Cutting-edge Technology</h4>
+        <p>We automate daily shipment volumes and monitor transit data in real time. Every customer receives an official tracking number, automated email updates, and full visibility from the moment a shipment is approved until final delivery is confirmed.</p>
+      </div>
+
+      <div class="icon-card">
+        <svg viewBox="0 0 64 64">
+          <circle cx="32" cy="26" r="15"/>
+          <circle cx="32" cy="26" r="10"/>
+          <path d="M27 26l4 4 7-8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 40l-4 14 12-6 12 6-4-14" stroke-linejoin="round"/>
+        </svg>
+        <h4>Industry Expertise</h4>
+        <p>We engineer tailored logistics and compliance solutions backed by an experienced global operations team. After 8 years of hands-on experience, our specialists understand customs regulations, documentation, and timing requirements across major international trade routes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STATS STRIP -->
+  <section class="stats-strip">
+    <div class="stats-inner">
+      <div><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">Tracked Shipments</div></div>
+      <div><div class="stat-num">24/7</div><div class="stat-label">Customer Support</div></div>
+      <div><div class="stat-num">On Time</div><div class="stat-label">Delivery Promise</div></div>
+    </div>
+  </section>
+
+<script>
+  let current = 0;
+  const track = document.getElementById('track');
+  const total = 3;
+  function nextSlide() {
+    current = (current + 1) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+  }
+</script>
+</body>
+</html>
