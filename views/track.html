@@ -6,66 +6,53 @@
 <title>Track Shipment - FB Worldwide Express Delivery</title>
 <link rel="icon" href="/favicon.png">
 <style>
-  :root { --navy:#0d3b3e; --red:#e05a00; --blue:#00897b; --lightblue:#e0f2f1; }
+  :root { --teal:#0d3b3e; --orange:#e05a00; --blue:#00897b; --mint:#e0f2f1; }
   * { box-sizing:border-box; margin:0; padding:0; font-family:Arial, Helvetica, sans-serif; }
   body { background:#eef7f6; color:#111; }
-  .topbar { background:var(--red); color:#fff; text-align:center; padding:9px; font-size:13px; }
-  header { background:var(--navy); color:#fff; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; }
+  .topbar { background:var(--orange); color:#fff; text-align:center; padding:9px; font-size:13px; }
+  header { background:var(--teal); color:#fff; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; }
   header a { color:#fff; text-decoration:none; font-weight:bold; font-size:14px; }
 
-  .container { max-width:760px; margin:34px auto; padding:0 16px 60px; }
-  .search-card { background:#fff; padding:24px; border-radius:6px; box-shadow:0 3px 14px rgba(0,0,0,0.08); }
-  .search-card h1 { color:var(--navy); font-size:24px; margin-bottom:8px; }
+  .container { max-width:780px; margin:34px auto; padding:0 16px 60px; }
+  .search-card { background:#fff; padding:24px; border-radius:8px; box-shadow:0 3px 14px rgba(0,0,0,0.08); }
+  .search-card h1 { color:var(--teal); font-size:24px; margin-bottom:8px; }
   .search-row { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
-  .search-row input { flex:1; min-width:200px; padding:12px; border:1px solid #ccc; border-radius:4px; font-size:15px; }
-  .search-row button { padding:12px 22px; background:var(--red); color:#fff; border:none; font-weight:bold; cursor:pointer; border-radius:4px; }
+  .search-row input { flex:1; min-width:200px; padding:12px; border:1px solid #ccc; border-radius:5px; font-size:15px; }
+  .search-row button { padding:12px 22px; background:var(--orange); color:#fff; border:none; font-weight:bold; cursor:pointer; border-radius:5px; }
 
-  .result-card { background:#fff; margin-top:22px; padding:24px; border-radius:6px; box-shadow:0 3px 14px rgba(0,0,0,0.08); display:none; }
-  .result-card h2 { color:var(--navy); font-size:20px; margin-bottom:10px; }
-  .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; background:var(--lightblue); padding:14px; border-radius:4px; margin:14px 0 22px; font-size:14px; }
-  .info-grid b { color:var(--navy); }
+  .result-card { background:#fff; margin-top:22px; padding:24px; border-radius:8px; box-shadow:0 3px 14px rgba(0,0,0,0.08); display:none; }
+  .result-card h2 { color:var(--teal); font-size:20px; margin-bottom:10px; }
+  .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; background:var(--mint); padding:14px; border-radius:5px; margin:14px 0 18px; font-size:14px; }
+  .info-grid b { color:var(--teal); }
 
-  /* ANIMATED VERTICAL TIMELINE WITH MOVING BLUE LINE */
+  .hold-box { background:#fff3cd; color:#856404; border-left:4px solid #f2b705; padding:12px 14px; border-radius:4px; margin:12px 0; font-weight:bold; }
+  .delivered-box { background:#d4edda; color:#155724; border-left:4px solid #1a9c3e; padding:12px 14px; border-radius:4px; margin:12px 0; font-weight:bold; }
+
   .timeline-wrap { position:relative; margin:20px 0 10px; padding-left:34px; }
-  .timeline-wrap::before {
-    content:''; position:absolute; left:11px; top:6px; bottom:6px; width:4px;
-    background:#c8e0dd; border-radius:2px;
-  }
-  .timeline-progress {
-    position:absolute; left:11px; top:6px; width:4px; border-radius:2px;
-    background:linear-gradient(to bottom, #00897b, #00695c);
-    box-shadow:0 0 10px rgba(30,107,255,0.75);
-    height:0%; transition:height 1.5s ease;
-    overflow:hidden;
-  }
-  .timeline-progress::after {
-    content:''; position:absolute; left:0; bottom:0; width:100%; height:30px;
-    background:linear-gradient(to top, rgba(255,255,255,0.85), transparent);
-    animation:blueFlow 1.6s infinite;
-  }
-  @keyframes blueFlow {
-    0% { transform:translateY(-30px); opacity:0.4; }
-    50% { opacity:1; }
-    100% { transform:translateY(30px); opacity:0.4; }
-  }
+  .timeline-wrap::before { content:''; position:absolute; left:11px; top:6px; bottom:6px; width:4px; background:#c8e0dd; border-radius:2px; }
+  .timeline-progress { position:absolute; left:11px; top:6px; width:4px; border-radius:2px; background:linear-gradient(to bottom, #00897b, #00695c); box-shadow:0 0 10px rgba(0,137,123,0.75); height:0%; transition:height 1.5s ease; overflow:hidden; }
+  .timeline-progress::after { content:''; position:absolute; left:0; bottom:0; width:100%; height:30px; background:linear-gradient(to top, rgba(255,255,255,0.85), transparent); animation:blueFlow 1.6s infinite; }
+  @keyframes blueFlow { 0%{transform:translateY(-30px);opacity:.4;} 50%{opacity:1;} 100%{transform:translateY(30px);opacity:.4;} }
 
-  .cp-item {
-    position:relative; margin-bottom:24px; padding-left:14px;
-    background:#fff; padding:12px 14px; border-radius:5px;
-    border-left:3px solid #00897b; box-shadow:0 2px 8px rgba(0,0,0,0.05);
-  }
-  .cp-item::before {
-    content:''; position:absolute; left:-29px; top:16px; width:14px; height:14px;
-    border-radius:50%; background:#00897b; border:3px solid #fff;
-    box-shadow:0 0 0 2px #00897b;
-  }
+  .cp-item { position:relative; margin-bottom:22px; padding:12px 14px; background:#fff; border-radius:5px; border-left:3px solid #00897b; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
+  .cp-item::before { content:''; position:absolute; left:-29px; top:16px; width:14px; height:14px; border-radius:50%; background:#00897b; border:3px solid #fff; box-shadow:0 0 0 2px #00897b; }
   .cp-item.reached::before { background:#1a9c3e; box-shadow:0 0 0 2px #1a9c3e; }
-  .cp-item h4 { color:var(--navy); font-size:15px; margin-bottom:4px; }
+  .cp-item h4 { color:var(--teal); font-size:15px; margin-bottom:4px; }
   .cp-item .cp-time { font-size:12.5px; color:#555; font-weight:bold; }
   .cp-item .cp-status { font-size:11px; font-weight:bold; color:#00897b; margin-top:4px; }
   .cp-item.reached .cp-status { color:#1a9c3e; }
 
+  .box-item { background:#f4faf9; border-left:3px solid var(--teal); padding:8px 12px; border-radius:4px; margin-bottom:6px; font-size:13.5px; }
+
   @media(max-width:600px) { .info-grid { grid-template-columns:1fr; } }
+
+  .cp-item.hold-cp { border-left-color:#f2b705; background:#fff8e1; }
+  .cp-item.hold-cp::before { background:#f2b705; box-shadow:0 0 0 2px #f2b705; }
+  .cp-item.hold-cp .cp-status { color:#b26a00; }
+  .cp-item.delivered-cp { border-left-color:#1a9c3e; background:#eaf7ee; }
+  .cp-item.delivered-cp::before { background:#1a9c3e; box-shadow:0 0 0 2px #1a9c3e; }
+  .cp-item.delivered-cp .cp-status { color:#155724; }
+
 </style>
 </head>
 <body>
@@ -98,56 +85,63 @@
 
     const res = await fetch('/api/track/' + encodeURIComponent(tn));
     const data = await res.json();
-    if (!res.ok) {
-      card.innerHTML = `<p style="color:red;font-weight:bold;">${data.error}</p>`;
-      return;
-    }
+    if (!res.ok) { card.innerHTML = `<p style="color:red;font-weight:bold;">${data.error}</p>`; return; }
 
     const now = Date.now();
     const checkpoints = data.checkpoints || [];
     let reachedCount = 0;
-    let lastReachedTime = null;
 
-    const cpHtml = checkpoints.map((cp, idx) => {
+    const cpHtml = checkpoints.map(cp => {
       const t = new Date(cp.time).getTime();
-      const reached = now >= t;
-      if (reached) { reachedCount++; lastReachedTime = t; }
+      const reached = now >= t || data.status === 'Delivered' || cp.isHold || cp.isDelivered || cp.isRelease;
+      if (reached) reachedCount++;
+      const extraClass = cp.isHold ? 'hold-cp' : (cp.isDelivered ? 'delivered-cp' : (cp.isRelease ? 'release-cp' : ''));
+      let statusLabel = reached ? 'Arrived / Passed' : 'Upcoming Border';
+      if (cp.isHold) statusLabel = 'ON HOLD';
+      if (cp.isDelivered) statusLabel = 'DELIVERED';
+      if (cp.isRelease) statusLabel = 'RESUMED';
       return `
-        <div class="cp-item ${reached ? 'reached' : ''}">
+        <div class="cp-item ${reached ? 'reached' : ''} ${extraClass}">
           <h4>${cp.location}</h4>
-          <div class="cp-time">Scheduled: ${new Date(cp.time).toLocaleString()}</div>
-          <div class="cp-status">${reached ? 'Arrived / Passed' : 'Upcoming Border'}</div>
+          <div class="cp-time">${cp.isHold || cp.isDelivered || cp.isRelease ? 'Updated: ' : 'Scheduled: '}${new Date(cp.time).toLocaleString()}</div>
+          <div class="cp-status">${statusLabel}</div>
         </div>`;
     }).join('');
 
-    // Calculate progress % based on pickup -> total delivery timeline
+    const boxesHtml = (data.boxes || []).map(b => `<div class="box-item"><b>${b.name}:</b> ${b.desc || ''}</div>`).join('');
+
     let progressPct = 0;
-    if (data.pickupDate && data.totalDeliveryDate && checkpoints.length) {
-      const start = new Date(data.pickupDate).getTime();
-      const end = new Date(data.totalDeliveryDate).getTime();
-      if (checkpoints.length === 1) {
-        progressPct = now >= new Date(checkpoints[0].time).getTime() ? 100 : 45;
-      } else {
-        progressPct = Math.min(100, Math.round((reachedCount / checkpoints.length) * 100));
-      }
-    } else if (checkpoints.length) {
+    if (data.status === 'Delivered') progressPct = 100;
+    else if (checkpoints.length) {
       progressPct = Math.min(100, Math.round((reachedCount / checkpoints.length) * 100));
+      if (progressPct === 0) progressPct = 15;
     }
 
     card.innerHTML = `
       <h2>Tracking Number: <span style="color:#e05a00;">${data.trackingNumber}</span></h2>
       <p style="font-weight:bold;color:#0d3b3e;">Status: ${data.status}</p>
+      ${data.onHold ? `<div class="hold-box">ON HOLD: ${data.holdReason || 'Shipment temporarily on hold'}</div>` : ''}
+      ${data.status === 'Delivered' ? `<div class="delivered-box">DELIVERED${data.deliveredAt ? ' on ' + new Date(data.deliveredAt).toLocaleString() : ''}</div>` : ''}
+
       <div class="info-grid">
-        <div><b>Recipient:</b> ${data.name}</div>
-        <div><b>Goods:</b> ${data.goods}</div>
+        <div><b>Sender:</b> ${data.sName || data.name || 'N/A'}</div>
+        <div><b>Receiver:</b> ${data.rName || 'N/A'}</div>
+        <div><b>Pickup:</b> ${data.sAddress || data.pickup || 'N/A'}</div>
+        <div><b>Delivery:</b> ${data.rAddress || data.delivery || 'N/A'}</div>
         <div><b>Pickup Date:</b> ${data.pickupDate ? new Date(data.pickupDate).toLocaleString() : 'TBA'}</div>
-        <div><b>Total Delivery Date:</b> ${data.totalDeliveryDate ? new Date(data.totalDeliveryDate).toLocaleString() : 'TBA'}</div>
+        <div><b>Arrival Date:</b> ${(data.totalDeliveryDate || data.arrivalDate) ? new Date(data.totalDeliveryDate || data.arrivalDate).toLocaleString() : 'TBA'}</div>
       </div>
 
-      <h3 style="color:#0d3b3e;margin-bottom:10px;">Live Border &amp; Movement Flow</h3>
+      ${boxesHtml ? `<h3 style="color:#0d3b3e;font-size:16px;margin-bottom:8px;">Boxes / Packages</h3>${boxesHtml}` : ''}
+
+      <h3 style="color:#0d3b3e;margin:16px 0 10px;font-size:16px;">Live Border &amp; Movement Flow</h3>
       <div class="timeline-wrap">
         <div class="timeline-progress" id="blueLine"></div>
-        ${cpHtml || '<p>No border checkpoints added yet.</p>'}
+        ${cpHtml || `
+          <div style="background:#e0f2f1;border-left:4px solid #e05a00;padding:14px 16px;border-radius:6px;margin-top:10px;">
+            <h4 style="color:#0d3b3e;font-size:15px;margin-bottom:4px;">Processing at Origin Hub — Border Route Pending</h4>
+            <p style="font-size:13px;color:#444;line-height:1.5;"></p>
+          </div>`}
       </div>
     `;
 

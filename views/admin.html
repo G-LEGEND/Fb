@@ -6,200 +6,143 @@
 <title>Admin Control - FB Worldwide Express Delivery</title>
 <link rel="icon" href="/favicon.png">
 <style>
-  :root {
-    --teal: #0d3b3e;
-    --teal-dark: #08272a;
-    --orange: #e05a00;
-    --mint: #e0f2f1;
-    --gold: #f2b705;
-    --bg: #f2f7f7;
-    --card: #ffffff;
-    --text: #172026;
-    --muted: #5c6b73;
-    --border: #d7e5e4;
-  }
+  :root { --teal:#0d3b3e; --orange:#e05a00; --mint:#e0f2f1; --gold:#f2b705; --border:#d7e5e4; }
   * { box-sizing:border-box; margin:0; padding:0; font-family:Arial, Helvetica, sans-serif; }
-  body { background:var(--bg); color:var(--text); }
+  body { background:#f2f7f7; color:#172026; }
 
-  /* LOGIN GATE */
   #loginGate { min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--teal); padding:20px; }
-  .login-card { background:#fff; padding:38px 32px; border-radius:10px; width:100%; max-width:390px; text-align:center; box-shadow:0 18px 45px rgba(0,0,0,0.35); }
-  .login-card .brand-bar { height:5px; background:var(--orange); border-radius:4px; margin-bottom:18px; }
-  .login-card h2 { color:var(--teal); margin-bottom:6px; font-size:22px; }
-  .login-card p { font-size:13px; color:var(--muted); margin-bottom:16px; }
-  .login-card input { width:100%; padding:13px; border:1px solid var(--border); border-radius:6px; margin-bottom:12px; font-size:15px; }
-  .login-card button { width:100%; padding:13px; background:var(--orange); color:#fff; border:none; font-weight:bold; font-size:15px; cursor:pointer; border-radius:6px; }
-  #loginErr { color:#c62828; font-size:13px; margin-top:10px; font-weight:bold; }
+  .login-card { background:#fff; padding:36px 30px; border-radius:10px; width:100%; max-width:380px; text-align:center; box-shadow:0 16px 40px rgba(0,0,0,0.35); }
+  .login-card h2 { color:var(--teal); margin-bottom:6px; }
+  .login-card input { width:100%; padding:12px; border:1px solid var(--border); border-radius:6px; margin:12px 0; font-size:15px; }
+  .login-card button { width:100%; padding:12px; background:var(--orange); color:#fff; border:none; font-weight:bold; cursor:pointer; border-radius:6px; }
+  #loginErr { color:#c62828; font-size:13px; margin-top:8px; font-weight:bold; }
 
-  /* TOP BAR */
   #dashboard { display:none; }
-  .admin-top {
-    background:var(--teal); color:#fff; padding:14px 24px;
-    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
-    position:sticky; top:0; z-index:100; box-shadow:0 2px 10px rgba(0,0,0,0.15);
-  }
-  .admin-top h1 { font-size:17px; letter-spacing:0.3px; }
-  .admin-top nav { display:flex; gap:16px; align-items:center; }
-  .admin-top a { color:#d9efee; text-decoration:none; font-weight:bold; font-size:13px; }
-  .admin-top a:hover { color:#fff; }
+  .admin-top { background:var(--teal); color:#fff; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:100; }
+  .admin-top h1 { font-size:17px; }
+  .admin-top a { color:#d9efee; text-decoration:none; font-weight:bold; font-size:13px; margin-left:14px; }
 
-  .container { max-width:1100px; margin:24px auto; padding:0 16px 70px; }
-
-  /* STATS */
-  .stats-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin-bottom:20px; }
-  .stat-card { background:#fff; padding:16px 18px; border-radius:8px; border-left:4px solid var(--teal); box-shadow:0 2px 8px rgba(0,0,0,0.05); }
-  .stat-card.orange { border-left-color:var(--orange); }
-  .stat-card.green { border-left-color:#1a9c3e; }
-  .stat-card.gold { border-left-color:var(--gold); }
-  .stat-num { font-size:24px; font-weight:bold; color:var(--teal); }
-  .stat-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.4px; margin-top:2px; }
-
-  /* TABS + SEARCH */
+  .container { max-width:1100px; margin:22px auto; padding:0 16px 70px; }
   .toolbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
-  .tabs { display:flex; gap:8px; flex-wrap:wrap; }
-  .tab-btn { background:#fff; color:var(--teal); border:1px solid var(--border); padding:10px 18px; font-weight:bold; font-size:13.5px; cursor:pointer; border-radius:6px; }
-  .tab-btn.active { background:var(--teal); color:#fff; border-color:var(--teal); }
-  .search-input { padding:10px 14px; border:1px solid var(--border); border-radius:6px; font-size:13.5px; min-width:220px; background:#fff; }
+  .search-input { padding:10px 14px; border:1px solid var(--border); border-radius:6px; font-size:13.5px; min-width:240px; background:#fff; }
 
-  .tab-panel { display:none; }
-  .tab-panel.active { display:block; }
+  .direct-card, .ship-card { background:#fff; padding:24px; border-radius:8px; border:1px solid var(--border); box-shadow:0 3px 12px rgba(0,0,0,0.06); max-width:760px; margin-bottom:20px; }
+  .ship-card { max-width:100%; }
+  h2 { color:var(--teal); font-size:20px; margin-bottom:10px; }
+  h4 { color:var(--teal); font-size:13px; text-transform:uppercase; letter-spacing:0.5px; margin:16px 0 8px; border-bottom:1px solid var(--border); padding-bottom:4px; }
 
-  /* SHIPMENT CARD */
-  .ship-card { background:#fff; border-radius:8px; margin-bottom:18px; box-shadow:0 3px 12px rgba(0,0,0,0.06); border:1px solid var(--border); overflow:hidden; }
-  .ship-card-header { padding:16px 20px; background:#f8fcfc; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-  .ship-card-header h3 { color:var(--teal); font-size:17px; }
-  .ship-card-header small { color:var(--muted); font-weight:normal; font-size:12.5px; margin-left:6px; }
-  .pill { display:inline-block; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:bold; background:#fff3cd; color:#856404; }
-  .pill.ok { background:#d4edda; color:#155724; }
-  .pill.transit { background:#dce9fa; color:#0b1560; }
-
-  .ship-body { padding:18px 20px; }
-  .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; font-size:13.5px; margin-bottom:14px; }
-  .info-item b { color:var(--teal); }
-  .tracking-banner { background:var(--teal); color:var(--gold); padding:12px 16px; border-radius:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-  .tracking-banner span.code { font-family:monospace; font-size:18px; font-weight:bold; letter-spacing:1px; }
-
-  .section-block { margin-top:14px; padding-top:14px; border-top:1px solid var(--border); }
-  .section-title { font-size:13px; font-weight:bold; color:var(--teal); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; }
-
-  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; }
   label { display:block; font-size:12px; font-weight:bold; color:var(--teal); margin-bottom:4px; }
-  input, select, textarea { width:100%; padding:10px; border:1px solid var(--border); border-radius:5px; font-size:13.5px; background:#fff; }
-  textarea { resize:vertical; }
+  input, select, textarea { width:100%; padding:9px; border:1px solid var(--border); border-radius:5px; font-size:13.5px; background:#fff; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:8px; }
 
-  .btn { background:var(--orange); color:#fff; border:none; padding:10px 16px; font-weight:bold; font-size:13px; cursor:pointer; border-radius:5px; margin-top:10px; transition:0.2s; }
-  .btn:hover { opacity:0.92; }
+  .btn { background:var(--orange); color:#fff; border:none; padding:10px 16px; font-weight:bold; font-size:13px; cursor:pointer; border-radius:5px; margin-top:8px; }
   .btn-teal { background:var(--teal); }
   .btn-red { background:#c62828; }
-  .btn-sm { padding:7px 12px; font-size:12px; margin-top:0; }
+  .btn-green { background:#1a9c3e; }
+  .btn-sm { padding:6px 11px; font-size:12px; margin-top:0; }
   .action-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
 
-  .checkpoint-row { display:flex; gap:10px; align-items:center; justify-content:space-between; background:#f4faf9; padding:10px 12px; border-left:3px solid var(--teal); border-radius:4px; margin-bottom:6px; font-size:13px; flex-wrap:wrap; }
-  .checkpoint-row span { flex:1; min-width:180px; }
-  .msg-box { width:100%; padding:10px; border:1px solid var(--teal); border-radius:5px; margin-top:8px; font-size:13px; min-height:75px; }
+  .row-item { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#f4faf9; padding:9px 12px; border-left:3px solid var(--teal); border-radius:4px; margin-bottom:6px; font-size:13px; flex-wrap:wrap; }
+  .row-item span { flex:1; min-width:180px; }
 
-  /* DIRECT FORM CARD */
-  .direct-card { background:#fff; padding:24px; border-radius:8px; border:1px solid var(--border); box-shadow:0 3px 12px rgba(0,0,0,0.06); max-width:700px; }
-  .direct-card h2 { color:var(--teal); margin-bottom:6px; font-size:20px; }
-  .direct-card p { font-size:13.5px; color:var(--muted); margin-bottom:14px; }
+  .pill { display:inline-block; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:bold; background:#d4edda; color:#155724; }
+  .pill.hold { background:#ffe0b2; color:#8c4a00; }
+  .pill.delivered { background:#d1e7dd; color:#0f5132; }
+
+  .box-line { display:grid; grid-template-columns:1fr 2fr auto; gap:8px; margin-bottom:6px; }
+  .hold-banner { background:#fff3cd; color:#856404; padding:10px 14px; border-left:4px solid #f2b705; border-radius:4px; margin:10px 0; font-size:13.5px; }
 
   @media(max-width:700px) {
-    .stats-row { grid-template-columns:1fr 1fr; }
-    .info-grid, .grid-2 { grid-template-columns:1fr; }
+    .grid-2, .grid-3, .box-line { grid-template-columns:1fr; }
   }
 </style>
 </head>
 <body>
 
-  <!-- LOGIN GATE -->
   <div id="loginGate">
     <div class="login-card">
-      <div class="brand-bar"></div>
       <h2>FB Worldwide Express</h2>
-      <p>Admin Control Panel — Enter password</p>
+      <p style="font-size:13px;color:#555;margin-bottom:10px;">Admin Control Panel</p>
       <input type="password" id="adminPass" placeholder="Password" onkeydown="if(event.key==='Enter')tryLogin()">
       <button onclick="tryLogin()">Unlock Dashboard</button>
       <div id="loginErr"></div>
     </div>
   </div>
 
-  <!-- DASHBOARD -->
   <div id="dashboard">
     <div class="admin-top">
       <h1>FB Worldwide Express — Admin Control</h1>
-      <nav>
+      <div>
         <a href="/" target="_blank">View Website</a>
         <a href="/track" target="_blank">Track Page</a>
         <a href="#" onclick="logout()">Lock</a>
-      </nav>
+      </div>
     </div>
 
     <div class="container">
-      <!-- STATS -->
-      <div class="stats-row">
-        <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">Total Shipments</div></div>
-        <div class="stat-card orange"><div class="stat-num" id="statPending">0</div><div class="stat-label">Pending Approval</div></div>
-        <div class="stat-card green"><div class="stat-num" id="statApproved">0</div><div class="stat-label">Approved</div></div>
-        <div class="stat-card gold"><div class="stat-num" id="statTransit">0</div><div class="stat-label">In Transit</div></div>
+      <!-- CREATE MANUAL TRACKING -->
+      <div class="direct-card">
+        <h2>Create / Manage Manual Tracking</h2>
+
+        <h4>1. Sender Details</h4>
+        <div class="grid-2">
+          <div><label>Sender Name*</label><input type="text" id="sName" placeholder="Sender full name"></div>
+          <div><label>Sender Phone</label><input type="text" id="sPhone" placeholder="Optional"></div>
+        </div>
+        <label style="margin-top:8px;">Sender Address</label>
+        <input type="text" id="sAddress" placeholder="Pickup address">
+
+        <h4>2. Receiver Details</h4>
+        <div class="grid-2">
+          <div><label>Receiver Name*</label><input type="text" id="rName" placeholder="Receiver full name"></div>
+          <div><label>Receiver Phone</label><input type="text" id="rPhone" placeholder="Optional"></div>
+        </div>
+        <label style="margin-top:8px;">Delivery Address*</label>
+        <input type="text" id="rAddress" placeholder="Destination address">
+
+        <h4>3. Customer Email (Optional)</h4>
+        <label>Email to send tracking notification (leave blank if not needed)</label>
+        <input type="email" id="cEmail" placeholder="Optional email">
+
+        <h4>4. Boxes / Packages (Line by Line)</h4>
+        <div id="boxesContainer"></div>
+        <button type="button" class="btn btn-teal btn-sm" onclick="addBoxLine()">+ Add Another Box</button>
+
+        <h4>5. Pickup &amp; Estimated Arrival Dates</h4>
+        <div class="grid-2">
+          <div><label>Pickup Date &amp; Time*</label><input type="datetime-local" id="pickupDate"></div>
+          <div><label>Total Arrival Date &amp; Time*</label><input type="datetime-local" id="arrivalDate"></div>
+        </div>
+
+        <h4>6. Border / Location Arrivals (Add after creating or before)</h4>
+        <div class="grid-2">
+          <div><label>Border / Location Name</label><input type="text" id="cpLoc" placeholder="e.g. Lagos Port / Canada Border"></div>
+          <div><label>Arrival Date &amp; Time</label><input type="datetime-local" id="cpTime"></div>
+        </div>
+        <button type="button" class="btn btn-teal btn-sm" onclick="addTempCheckpoint()">+ Add Border Line</button>
+        <div id="tempCheckpoints" style="margin-top:8px;"></div>
+
+        <h4>7. Custom Message (Optional)</h4>
+        <textarea id="customMsg" placeholder="Optional note included in the notification email"></textarea>
+
+        <button class="btn" style="width:100%;margin-top:14px;" onclick="createManualTracking()">Generate Tracking Number</button>
+        <p id="createOut" style="margin-top:10px;font-weight:bold;font-size:13px;"></p>
       </div>
 
-      <!-- TOOLBAR -->
+      <!-- EXISTING SHIPMENTS -->
       <div class="toolbar">
-        <div class="tabs">
-          <button class="tab-btn active" onclick="switchTab('inbox', this)">Shipment Requests</button>
-          <button class="tab-btn" onclick="switchTab('direct', this)">Direct Create &amp; Send</button>
-        </div>
-        <input type="text" class="search-input" id="searchBox" placeholder="Search by name, tracking #, email..." oninput="loadShipments()">
+        <h2 style="margin:0;">All Shipments &amp; Tracking Control</h2>
+        <input type="text" class="search-input" id="searchBox" placeholder="Search name, tracking #, phone..." oninput="loadShipments()">
       </div>
-
-      <!-- TAB 1: INBOX -->
-      <div id="tab-inbox" class="tab-panel active">
-        <div id="list">Loading shipments...</div>
-      </div>
-
-      <!-- TAB 2: DIRECT CREATE -->
-      <div id="tab-direct" class="tab-panel">
-        <div class="direct-card">
-          <h2>Create Tracking &amp; Send Directly</h2>
-          <p>Add customer info and border checkpoints first. When you click Generate, the tracking schedule is saved immediately before the email is sent.</p>
-
-          <label>Customer Name*</label><input type="text" id="dName" required>
-          <label>Customer Email*</label><input type="email" id="dEmail" placeholder="e.g. name@gmail.com" required>
-          <label>Goods / Shipment Description*</label><input type="text" id="dGoods" placeholder="e.g. Electronics package" required>
-          <div class="grid-2">
-            <div><label>Weight (kg)</label><input type="text" id="dWeight" placeholder="e.g. 25 kg"></div>
-            <div><label>Total Boxes / Packages</label><input type="text" id="dBoxes" placeholder="e.g. 3 boxes"></div>
-          </div>
-          <div class="grid-2">
-            <div><label>Pickup Date &amp; Time</label><input type="datetime-local" id="dPickup"></div>
-            <div><label>Total Delivery Date &amp; Time</label><input type="datetime-local" id="dDelivery"></div>
-          </div>
-
-          <div class="section-block">
-            <div class="section-title">Border / Location Checkpoints</div>
-            <div class="grid-2">
-              <div><label>Location Name</label><input type="text" id="dcLoc" placeholder="e.g. Lagos Port / Canada Border"></div>
-              <div><label>Arrival Date &amp; Time</label><input type="datetime-local" id="dcTime"></div>
-            </div>
-            <button type="button" class="btn btn-teal btn-sm" onclick="addDirectCheckpoint()">Add Border Line</button>
-            <div id="directCheckpointsList" style="margin-top:12px;"></div>
-          </div>
-
-          <div class="section-block">
-            <label>Custom Message (Optional)</label>
-            <textarea id="dMsg" placeholder="Leave blank for automatic congratulations message"></textarea>
-            <button class="btn" style="width:100%;" onclick="directCreateAndSend()">Generate Tracking &amp; Send Email</button>
-            <p id="dOut" style="margin-top:10px;font-weight:bold;font-size:13px;"></p>
-          </div>
-        </div>
-      </div>
+      <div id="list">Loading shipments...</div>
     </div>
   </div>
 
 <script>
   const ADMIN_PASS = 'G-legend001';
-  let directCheckpoints = [];
-  let allShipments = [];
+  let tempCheckpoints = [];
+  let boxLines = [{ name: 'Box 1', desc: '' }];
 
   function tryLogin() {
     if (document.getElementById('adminPass').value === ADMIN_PASS) {
@@ -209,243 +152,247 @@
       document.getElementById('loginErr').textContent = 'Incorrect password.';
     }
   }
-  function logout() {
-    sessionStorage.removeItem('fbw_admin_auth');
-    location.reload();
-  }
+  function logout() { sessionStorage.removeItem('fbw_admin_auth'); location.reload(); }
   function showDashboard() {
     document.getElementById('loginGate').style.display = 'none';
     document.getElementById('dashboard').style.display = 'block';
+    renderBoxes();
     loadShipments();
   }
   if (sessionStorage.getItem('fbw_admin_auth') === 'yes') showDashboard();
 
-  function switchTab(name, btn) {
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + name).classList.add('active');
-    btn.classList.add('active');
-  }
+  function fmt(iso) { return iso ? new Date(iso).toLocaleString() : 'Not set'; }
 
-  function fmt(iso) {
-    if (!iso) return 'Not set';
-    return new Date(iso).toLocaleString();
-  }
-
-  function addDirectCheckpoint() {
-    const loc = document.getElementById('dcLoc').value.trim();
-    const time = document.getElementById('dcTime').value;
-    if (!loc || !time) return alert('Enter both border location and date/time.');
-    directCheckpoints.push({ location: loc, time });
-    directCheckpoints.sort((a, b) => new Date(a.time) - new Date(b.time));
-    document.getElementById('dcLoc').value = '';
-    document.getElementById('dcTime').value = '';
-    renderDirectCheckpoints();
-  }
-  function removeDirectCheckpoint(idx) {
-    directCheckpoints.splice(idx, 1);
-    renderDirectCheckpoints();
-  }
-  function renderDirectCheckpoints() {
-    const box = document.getElementById('directCheckpointsList');
-    if (!directCheckpoints.length) { box.innerHTML = '<p style="font-size:12.5px;color:#777;">No border lines added yet.</p>'; return; }
-    box.innerHTML = directCheckpoints.map((cp, i) => `
-      <div class="checkpoint-row">
-        <span><b>${cp.location}</b> — ${fmt(cp.time)}</span>
-        <button type="button" class="btn btn-red btn-sm" onclick="removeDirectCheckpoint(${i})">Remove</button>
+  // BOX BUILDER
+  function renderBoxes() {
+    const c = document.getElementById('boxesContainer');
+    c.innerHTML = boxLines.map((b, i) => `
+      <div class="box-line">
+        <input type="text" placeholder="Box name (e.g. Box 1)" value="${b.name}" oninput="boxLines[${i}].name=this.value">
+        <input type="text" placeholder="Contents / description (e.g. Clothes)" value="${b.desc}" oninput="boxLines[${i}].desc=this.value">
+        <button type="button" class="btn btn-red btn-sm" onclick="removeBox(${i})">X</button>
       </div>`).join('');
   }
-  renderDirectCheckpoints();
+  function addBoxLine() {
+    boxLines.push({ name: 'Box ' + (boxLines.length + 1), desc: '' });
+    renderBoxes();
+  }
+  function removeBox(i) {
+    if (boxLines.length <= 1) return alert('At least one box required.');
+    boxLines.splice(i, 1);
+    renderBoxes();
+  }
+
+  // TEMP CHECKPOINTS BEFORE CREATING
+  function addTempCheckpoint() {
+    const loc = document.getElementById('cpLoc').value.trim();
+    const time = document.getElementById('cpTime').value;
+    if (!loc || !time) return alert('Enter border location and time.');
+    tempCheckpoints.push({ location: loc, time });
+    tempCheckpoints.sort((a, b) => new Date(a.time) - new Date(b.time));
+    document.getElementById('cpLoc').value = '';
+    document.getElementById('cpTime').value = '';
+    renderTempCheckpoints();
+  }
+  function removeTempCheckpoint(i) {
+    tempCheckpoints.splice(i, 1);
+    renderTempCheckpoints();
+  }
+  function renderTempCheckpoints() {
+    const el = document.getElementById('tempCheckpoints');
+    if (!tempCheckpoints.length) { el.innerHTML = '<p style="font-size:12.5px;color:#777;">No border lines added yet.</p>'; return; }
+    el.innerHTML = tempCheckpoints.map((cp, i) => `
+      <div class="row-item">
+        <span><b>${cp.location}</b> — ${fmt(cp.time)}</span>
+        <button type="button" class="btn btn-red btn-sm" onclick="removeTempCheckpoint(${i})">Remove</button>
+      </div>`).join('');
+  }
+  renderTempCheckpoints();
+
+  async function createManualTracking() {
+    const out = document.getElementById('createOut');
+    const payload = {
+      sName: document.getElementById('sName').value.trim(),
+      sPhone: document.getElementById('sPhone').value.trim(),
+      sAddress: document.getElementById('sAddress').value.trim(),
+      rName: document.getElementById('rName').value.trim(),
+      rPhone: document.getElementById('rPhone').value.trim(),
+      rAddress: document.getElementById('rAddress').value.trim(),
+      email: document.getElementById('cEmail').value.trim(),
+      boxes: boxLines.filter(b => b.name || b.desc),
+      pickupDate: document.getElementById('pickupDate').value,
+      arrivalDate: document.getElementById('arrivalDate').value,
+      checkpoints: tempCheckpoints,
+      message: document.getElementById('customMsg').value.trim()
+    };
+    if (!payload.sName || !payload.rName || !payload.rAddress) {
+      out.style.color = 'red'; out.textContent = 'Sender Name, Receiver Name, and Delivery Address are required.';
+      return;
+    }
+    out.style.color = 'navy'; out.textContent = 'Creating tracking number...';
+    const res = await fetch('/api/admin/manual-tracking', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (res.ok) {
+      out.style.color = 'green';
+      out.textContent = 'Tracking created: ' + data.trackingNumber + (payload.email ? ' & email sent.' : ' (No email entered — saved only).');
+      boxLines = [{ name: 'Box 1', desc: '' }];
+      tempCheckpoints = [];
+      renderBoxes(); renderTempCheckpoints();
+      const sb = document.getElementById('searchBox');
+      if (sb) sb.value = '';
+      await loadShipments();
+    } else {
+      out.style.color = 'red'; out.textContent = data.error || 'Error';
+    }
+  }
 
   async function loadShipments() {
-    const res = await fetch('/api/admin/shipments');
-    allShipments = await res.json();
-
-    const total = allShipments.length;
-    const pending = allShipments.filter(s => !s.trackingNumber).length;
-    const approved = allShipments.filter(s => s.trackingNumber && s.status !== 'In Transit').length;
-    const transit = allShipments.filter(s => s.status === 'In Transit').length;
-    document.getElementById('statTotal').textContent = total;
-    document.getElementById('statPending').textContent = pending;
-    document.getElementById('statApproved').textContent = approved;
-    document.getElementById('statTransit').textContent = transit;
-
+    const res = await fetch('/api/admin/shipments?t=' + Date.now(), { cache: 'no-store' });
+    const all = await res.json();
     const q = (document.getElementById('searchBox').value || '').toLowerCase();
-    const filtered = allShipments.filter(s =>
-      (s.name || '').toLowerCase().includes(q) ||
+    const filtered = all.filter(s =>
+      (s.sName || s.name || '').toLowerCase().includes(q) ||
+      (s.rName || '').toLowerCase().includes(q) ||
       (s.email || '').toLowerCase().includes(q) ||
-      (s.trackingNumber || '').toLowerCase().includes(q) ||
-      (s.goods || '').toLowerCase().includes(q)
+      (s.trackingNumber || '').toLowerCase().includes(q)
     );
 
     const list = document.getElementById('list');
-    if (!filtered.length) {
-      list.innerHTML = '<div class="ship-card"><div class="ship-body">No shipments found.</div></div>';
-      return;
-    }
+    if (!filtered.length) { list.innerHTML = '<div class="ship-card">No shipments found.</div>'; return; }
 
     list.innerHTML = filtered.slice().reverse().map(s => {
-      const isApproved = !!s.trackingNumber;
       const cpHtml = (s.checkpoints || []).map((cp, i) => `
-        <div class="checkpoint-row">
+        <div class="row-item">
           <span><b>${cp.location}</b> — ${fmt(cp.time)}</span>
           <button class="btn btn-red btn-sm" onclick="deleteCheckpoint('${s.id}', ${i})">Remove</button>
-        </div>`).join('') || '<p style="font-size:12.5px;color:#777;">No border checkpoints added yet.</p>';
+        </div>`).join('') || '<div style="background:#e0f2f1;border-left:3px solid #e05a00;padding:10px 12px;border-radius:4px;font-size:13px;color:#0d3b3e;"><b>Processing at Origin Hub — Border Route Pending:</b> Add border arrival points below to activate live tracking movement.</div>';
 
-      const autoMsg = s.generatedMessage || `Congratulations ${s.name}! Your shipment is approved.\nTracking Number: ${s.trackingNumber || ''}`;
+      const boxesHtml = (s.boxes || []).map(b => `<div class="row-item"><span><b>${b.name}:</b> ${b.desc || ''}</span></div>`).join('') || '<p style="font-size:12.5px;color:#777;">No boxes listed.</p>';
 
       return `
       <div class="ship-card">
-        <div class="ship-card-header">
-          <h3>${s.name} <small>${s.id}</small></h3>
-          <span class="pill ${isApproved ? 'ok' : ''}">${s.status}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2 style="margin:0;">${s.sName || s.name} → ${s.rName || 'Receiver'}</h2>
+          <span class="pill ${s.status === 'Delivered' ? 'delivered' : s.onHold ? 'hold' : ''}">${s.status}</span>
         </div>
-        <div class="ship-body">
-          <div class="info-grid">
-            <div class="info-item"><b>Email:</b> ${s.email}</div>
-            <div class="info-item"><b>Phone:</b> ${s.phone || 'N/A'}</div>
-            <div class="info-item"><b>Goods:</b> ${s.goods}</div>
-            <div class="info-item"><b>Weight:</b> ${s.weight || 'N/A'}</div>
-            <div class="info-item"><b>Boxes / Packages:</b> ${s.boxes || s.packages || 'N/A'}</div>
-            <div class="info-item"><b>Pickup:</b> ${s.pickup || 'N/A'}</div>
-            <div class="info-item"><b>Delivery:</b> ${s.delivery || 'N/A'}</div>
-            <div class="info-item"><b>Pickup Date:</b> ${fmt(s.pickupDate)}</div>
-            <div class="info-item"><b>Total Delivery:</b> ${fmt(s.totalDeliveryDate)}</div>
+        <p style="font-size:13px;color:#555;margin-top:4px;">ID: ${s.id} ${s.trackingNumber ? '| Tracking: <b style="color:#e05a00;">' + s.trackingNumber + '</b>' : ''} ${s.status === 'Delivered' ? `<button class="btn btn-red btn-sm" style="margin-left:10px;" onclick="deleteShipment('${s.id}')">Delete Delivered</button>` : ''}</p>
+
+        <div class="grid-2" style="margin-top:10px;font-size:13px;">
+          <div><b>Sender:</b> ${s.sName || s.name} | ${s.sPhone || s.phone || 'N/A'}<br><b>Pickup:</b> ${s.sAddress || s.pickup || 'N/A'}</div>
+          <div><b>Receiver:</b> ${s.rName || 'N/A'} | ${s.rPhone || 'N/A'}<br><b>Delivery:</b> ${s.rAddress || s.delivery || 'N/A'}</div>
+          <div><b>Email:</b> ${s.email || 'Not provided'}</div>
+          <div><b>Pickup Date:</b> ${fmt(s.pickupDate)}<br><b>Arrival Date:</b> ${fmt(s.totalDeliveryDate || s.arrivalDate)}</div>
+        </div>
+
+        ${s.onHold ? `<div class="hold-banner"><b>On Hold:</b> ${s.holdReason || 'Shipment temporarily on hold'}</div>` : ''}
+
+        <h4>Boxes / Items</h4>
+        ${boxesHtml}
+
+        <h4>Border / Location Checkpoints</h4>
+        ${cpHtml}
+        <div class="grid-2" style="margin-top:8px;">
+          <div><label>Border / Location Name</label><input type="text" id="loc-${s.id}" placeholder="e.g. Customs Border"></div>
+          <div><label>Arrival Date &amp; Time</label><input type="datetime-local" id="time-${s.id}"></div>
+        </div>
+        <button class="btn btn-teal btn-sm" onclick="addCheckpoint('${s.id}')">+ Add Checkpoint</button>
+
+        <h4>Hold / Release / Delivered Controls</h4>
+        <div class="grid-2">
+          <div>
+            <label>Hold Reason (fill before clicking Hold)</label>
+            <input type="text" id="holdReason-${s.id}" placeholder="e.g. Customs Hold / Payment Hold" value="${s.holdReason || ''}">
+            <div class="action-row">
+              <button class="btn btn-sm" style="background:#b26a00;" onclick="setHold('${s.id}', true)">Hold Shipment</button>
+              <button class="btn btn-teal btn-sm" onclick="setHold('${s.id}', false)">Release (On Hold Off)</button>
+            </div>
           </div>
-
-          ${isApproved ? `
-            <div class="tracking-banner">
-              <span>Tracking Number</span>
-              <span class="code">${s.trackingNumber}</span>
+          <div>
+            <label>Mark Final Delivery</label>
+            <div class="action-row">
+              ${s.status === 'Delivered'
+                ? `<button class="btn btn-sm" style="background:#b26a00;" onclick="undoDelivered('${s.id}')">Undo Delivered</button>`
+                : `<button class="btn btn-green btn-sm" onclick="markDelivered('${s.id}')">Mark as Delivered</button>`
+              }
+              <button class="btn btn-teal btn-sm" onclick="copyCode('${s.trackingNumber}')">Copy Tracking Code</button>
+              <button class="btn btn-red btn-sm" onclick="clearTracking('${s.id}')">Clear Tracking</button>
+              <button class="btn btn-red btn-sm" style="background:#7a0000;" onclick="deleteShipment('${s.id}')">Delete</button>
             </div>
-          ` : ''}
-
-          ${!isApproved ? `
-            <div class="section-block">
-              <div class="section-title">Set Dates &amp; Approve</div>
-              <div class="grid-2">
-                <div><label>Pickup Date &amp; Time</label><input type="datetime-local" id="pick-${s.id}"></div>
-                <div><label>Total Delivery Date &amp; Time</label><input type="datetime-local" id="deliv-${s.id}"></div>
-              </div>
-              <button class="btn" onclick="approveAndGenerate('${s.id}')">Approve &amp; Generate Tracking Code</button>
-            </div>
-          ` : `
-            <div class="section-block">
-              <div class="section-title">Border-by-Border Route</div>
-              ${cpHtml}
-              <div class="grid-2" style="margin-top:10px;">
-                <div><label>Border / Location Name</label><input type="text" id="loc-${s.id}" placeholder="e.g. Lagos Port / Canada Border"></div>
-                <div><label>Arrival Date &amp; Time</label><input type="datetime-local" id="time-${s.id}"></div>
-              </div>
-              <button class="btn btn-teal btn-sm" onclick="addCheckpoint('${s.id}')">Add Border Checkpoint</button>
-            </div>
-
-            <div class="section-block">
-              <div class="section-title">Notification Message</div>
-              <textarea class="msg-box" id="msg-${s.id}">${autoMsg}</textarea>
-              <div class="action-row">
-                <button class="btn btn-teal btn-sm" onclick="sendAutoEmail('${s.id}')">Send Automatically</button>
-                <button class="btn btn-sm" onclick="copyCode('${s.trackingNumber}')">Copy Code</button>
-                <button class="btn btn-sm" onclick="copyMsg('${s.id}')">Copy Message</button>
-                <button class="btn btn-sm" onclick="saveMsg('${s.id}')">Save Message</button>
-                <button class="btn btn-red btn-sm" onclick="clearTracking('${s.id}')">Clear Tracking</button>
-              </div>
-            </div>
-          `}
+          </div>
         </div>
+
+        ${s.email ? `
+        <h4>Email Notification</h4>
+        <textarea id="msg-${s.id}" style="min-height:70px;">${s.generatedMessage || ''}</textarea>
+        <div class="action-row">
+          <button class="btn btn-teal btn-sm" onclick="sendEmail('${s.id}')">Send Automatically</button>
+          <button class="btn btn-sm" onclick="copyCode('${s.trackingNumber}')">Copy Tracking Code</button>
+        </div>` : ''}
       </div>`;
     }).join('');
-  }
-
-  async function approveAndGenerate(id) {
-    const pickupDate = document.getElementById('pick-' + id).value;
-    const totalDeliveryDate = document.getElementById('deliv-' + id).value;
-    const res = await fetch('/api/admin/approve/' + id, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pickupDate, totalDeliveryDate })
-    });
-    const data = await res.json();
-    alert('Tracking generated: ' + (data.shipment ? data.shipment.trackingNumber : ''));
-    loadShipments();
   }
 
   async function addCheckpoint(id) {
     const location = document.getElementById('loc-' + id).value.trim();
     const time = document.getElementById('time-' + id).value;
-    if (!location || !time) return alert('Enter both border location and time.');
+    if (!location || !time) return alert('Enter location and time.');
     await fetch('/api/admin/checkpoint/' + id, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ location, time })
     });
     loadShipments();
   }
-
   async function deleteCheckpoint(id, idx) {
     await fetch('/api/admin/checkpoint/' + id + '/' + idx, { method: 'DELETE' });
     loadShipments();
   }
-
-  async function sendAutoEmail(id) {
+  async function setHold(id, hold) {
+    const reason = document.getElementById('holdReason-' + id).value.trim();
+    if (hold && !reason) return alert('Please enter a hold reason first.');
+    await fetch('/api/admin/hold/' + id, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ hold, reason })
+    });
+    loadShipments();
+  }
+  async function markDelivered(id) {
+    await fetch('/api/admin/delivered/' + id, { method: 'POST' });
+    loadShipments();
+  }
+  async function clearTracking(id) {
+    if (!confirm('Clear tracking data for this shipment?')) return;
+    await fetch('/api/admin/clear/' + id, { method: 'DELETE' });
+    loadShipments();
+  }
+  async function sendEmail(id) {
     const message = document.getElementById('msg-' + id).value;
     const res = await fetch('/api/admin/send-email/' + id, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message })
     });
     const data = await res.json();
-    alert(data.message || 'Sent!');
+    alert(data.message || 'Sent');
   }
-
-  async function saveMsg(id) {
-    const message = document.getElementById('msg-' + id).value;
-    await fetch('/api/admin/message/' + id, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message })
-    });
-    alert('Message saved.');
-  }
-
-  async function clearTracking(id) {
-    if (!confirm('Clear this tracking number, dates, and all border checkpoints?')) return;
-    await fetch('/api/admin/clear/' + id, { method: 'DELETE' });
-    alert('Tracking cleared.');
+  
+  async function deleteShipment(id) {
+    if (!confirm('Permanently delete this shipment? This cannot be undone.')) return;
+    await fetch('/api/admin/delete/' + id, { method: 'DELETE' });
     loadShipments();
   }
 
-  function copyCode(code) { navigator.clipboard.writeText(code); alert('Copied: ' + code); }
-  function copyMsg(id) { navigator.clipboard.writeText(document.getElementById('msg-' + id).value); alert('Message copied.'); }
+  
+  async function undoDelivered(id) {
+    await fetch('/api/admin/undo-delivered/' + id, { method: 'POST' });
+    loadShipments();
+  }
 
-  async function directCreateAndSend() {
-    const out = document.getElementById('dOut');
-    const name = document.getElementById('dName').value.trim();
-    const email = document.getElementById('dEmail').value.trim();
-    const goods = document.getElementById('dGoods').value.trim();
-    const weight = document.getElementById('dWeight') ? document.getElementById('dWeight').value.trim() : '';
-    const boxes = document.getElementById('dBoxes') ? document.getElementById('dBoxes').value.trim() : '';
-    const pickupDate = document.getElementById('dPickup').value;
-    const totalDeliveryDate = document.getElementById('dDelivery').value;
-    const message = document.getElementById('dMsg').value.trim();
-
-    if (!name || !email || !goods) { out.style.color='red'; out.textContent='Fill in Name, Email, and Goods.'; return; }
-    out.style.color = 'navy'; out.textContent = 'Creating tracking, saving route & sending email...';
-
-    const res = await fetch('/api/admin/direct-tracking', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, goods, weight, boxes, pickupDate, totalDeliveryDate, message, checkpoints: directCheckpoints })
-    });
-    const data = await res.json();
-    if (res.ok) {
-      out.style.color = 'green';
-      out.textContent = 'Tracking ' + data.trackingNumber + ' sent to ' + email;
-      document.getElementById('dName').value = '';
-      document.getElementById('dEmail').value = '';
-      document.getElementById('dGoods').value = '';
-      document.getElementById('dMsg').value = '';
-      directCheckpoints = [];
-      renderDirectCheckpoints();
-      loadShipments();
-    } else {
-      out.style.color = 'red'; out.textContent = data.error || 'Error';
-    }
+  function copyCode(code) {
+    if (!code) return;
+    navigator.clipboard.writeText(code);
+    alert('Copied: ' + code);
   }
 </script>
 </body>

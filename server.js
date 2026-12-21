@@ -570,67 +570,117 @@ app.delete('/api/admin/clear/:id', (req, res) => {
 
 
 
-// Admin: Direct create tracking WITH border checkpoints saved BEFORE email
-app.post('/api/admin/direct-tracking', async (req, res) => {
-  const { name, email, goods, weight, boxes, pickupDate, totalDeliveryDate, message, checkpoints } = req.body;
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^@\s]{2,}$/;
-  if (!name || !email || !goods) return res.status(400).json({ error: 'Name, email, and goods required.' });
-  if (!emailRegex.test(email.trim())) return res.status(400).json({ error: 'Invalid email address.' });
+
+
+
+// Admin: Manual tracking creation (sender/receiver/boxes/optional email/checkpoints)
+app.post('/api/admin/manual-tracking', async (req, res) => {
+  const { sName, sPhone, sAddress, rName, rPhone, rAddress, email, boxes, pickupDate, arrivalDate, checkpoints, message } = req.body;
+  if (!sName || !rName || !rAddress) return res.status(400).json({ error: 'Sender Name, Receiver Name, and Delivery Address are required.' });
+
+  let cleanEmail = (email || '').trim();
+  if (cleanEmail) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^@\s]{2,}$/;
+    if (!emailRegex.test(cleanEmail)) return res.status(400).json({ error: 'Invalid email address format.' });
+  }
 
   const trackingNumber = `FBW-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
-
-  // Ensure checkpoints are properly structured and sorted
-  const cleanCheckpoints = (Array.isArray(checkpoints) ? checkpoints : [])
+  const cleanCps = (Array.isArray(checkpoints) ? checkpoints : [])
     .filter(cp => cp && cp.location && cp.time)
-    .map(cp => ({ location: String(cp.location).trim(), time: cp.time }))
     .sort((a, b) => new Date(a.time) - new Date(b.time));
 
   const newShipment = {
-    id: 'DIR-' + Date.now(),
-    name, company: '', email, phone: '', pickup: '',
-    rName: '', rPhone: '', delivery: '',
-    goods, packages: boxes || '', weight: weight || '', dimensions: '', value: '',
-    cargoType: 'General Cargo', serviceType: 'Express Delivery',
-    payer: 'Sender', insurance: 'No', instructions: '',
-    status: cleanCheckpoints.length ? 'In Transit' : 'Approved - Scheduled',
+    id: 'MAN-' + Date.now(),
+    name: sName, sName, sPhone: sPhone || '', pickup: sAddress || '',
+    rName, rPhone: rPhone || '', delivery: rAddress,
+    email: cleanEmail, phone: sPhone || '',
+    goods: (boxes && boxes.length) ? boxes.map(b => `${b.name}: ${b.desc}`).join(' | ') : 'Shipment',
+    boxes: Array.isArray(boxes) ? boxes : [],
+    status: 'Approved - Scheduled',
+    onHold: false, holdReason: '',
     trackingNumber,
     pickupDate: pickupDate || new Date().toISOString(),
-    totalDeliveryDate: totalDeliveryDate || null,
-    checkpoints: cleanCheckpoints,
-    generatedMessage: message || `Congratulations ${name}! Your shipment tracking number is ${trackingNumber}`,
+    totalDeliveryDate: arrivalDate || null,
+    checkpoints: cleanCps,
+    generatedMessage: message || `Tracking Number: ${trackingNumber}`,
     trackingHistory: [],
     createdAt: new Date().toISOString()
   };
 
-  // SAVE TO DB FIRST so tracking is immediately live
   db.shipments.push(newShipment);
   saveDB();
 
-  const routeLines = cleanCheckpoints.map(cp => `<li><b>${cp.location}</b> — ${new Date(cp.time).toLocaleString()}</li>`).join('');
-  const custom = message || `Congratulations ${name}! Your shipment has been approved and scheduled. Tracking Number: ${trackingNumber}`;
+  if (cleanEmail) {
+    const custom = message || `Your shipment tracking number is ${trackingNumber}`;
+    await sendMail(
+      cleanEmail,
+      `Shipment Tracking Number: ${trackingNumber}`,
+      brandedEmail({
+        badgeText: 'SHIPMENT CREATED',
+        title: `Hello ${rName}, your shipment is on the way`,
+        subtitle: 'Use your tracking number to follow live movement.',
+        bodyHtml: `<div style="background:#0d3b3e;color:#f2b705;padding:14px;text-align:center;font-size:20px;font-weight:bold;">${trackingNumber}</div><p style="margin-top:12px;">${custom}</p>`,
+        ctaText: 'Track Your Shipment',
+        ctaUrl: `${SITE_URL}/track`
+      })
+    );
+  }
 
-  await sendMail(
-    email,
-    `Congratulations! Your Tracking Number is ${trackingNumber}`,
-    brandedEmail({
-      badgeText: 'SHIPMENT APPROVED',
-      title: `Congratulations, ${name}! Your shipment is approved.`,
-      subtitle: 'Your tracking number and border schedule are now active.',
-      bodyHtml: `
-        <div style="background:#0d3b3e;color:#f2b705;padding:16px;text-align:center;border-radius:6px;font-size:22px;font-weight:bold;letter-spacing:1px;margin-bottom:16px;">
-          ${trackingNumber}
-        </div>
-        <p><b>Goods:</b> ${goods}</p>
-        <p><b>Pickup:</b> ${newShipment.pickupDate ? new Date(newShipment.pickupDate).toLocaleString() : 'TBA'}</p>
-        <p><b>Total Delivery:</b> ${newShipment.totalDeliveryDate ? new Date(newShipment.totalDeliveryDate).toLocaleString() : 'TBA'}</p>
-        ${routeLines ? `<p style="margin-top:12px;"><b>Scheduled Border Checkpoints:</b></p><ul>${routeLines}</ul>` : ''}
-        <div style="background:#f7fbfb;border-left:4px solid #0d3b3e;padding:12px;white-space:pre-wrap;margin-top:12px;">${custom}</div>`,
-      ctaText: 'Track Your Shipment Live',
-      ctaUrl: `${SITE_URL}/track`
-    })
-  );
+  res.json({ message: 'Manual tracking created.', trackingNumber, shipment: newShipment });
+});
 
-  res.json({ message: 'Tracking created and email sent.', trackingNumber, shipment: newShipment });
+// Admin: Hold / Release
+app.post('/api/admin/hold/:id', (req, res) => {
+  const s = db.shipments.find(x => x.id === req.params.id);
+  if (!s) return res.status(404).json({ error: 'Not found' });
+  const { hold, reason } = req.body;
+  s.onHold = !!hold;
+  s.holdReason = hold ? (reason || 'Shipment temporarily on hold') : '';
+  s.status = hold ? 'On Hold' : (s.status === 'On Hold' ? 'In Transit' : s.status);
+  if (hold) {
+    s.checkpoints.push({ location: 'ON HOLD: ' + s.holdReason, time: new Date().toISOString(), isHold: true });
+  } else {
+    s.checkpoints.push({ location: 'Hold Released - Back In Transit', time: new Date().toISOString(), isRelease: true });
+  }
+  saveDB();
+  res.json({ message: s.onHold ? 'Shipment put on hold.' : 'Hold released.', shipment: s });
+});
+
+// Admin: Mark Delivered
+app.post('/api/admin/delivered/:id', (req, res) => {
+  const s = db.shipments.find(x => x.id === req.params.id);
+  if (!s) return res.status(404).json({ error: 'Not found' });
+  s.status = 'Delivered';
+  s.onHold = false;
+  s.holdReason = '';
+  s.deliveredAt = new Date().toISOString();
+  s.checkpoints.push({ location: 'DELIVERED - Package delivered to recipient', time: s.deliveredAt, isDelivered: true });
+  saveDB();
+  res.json({ message: 'Marked as Delivered.', shipment: s });
+});
+
+
+// Admin: Delete shipment completely
+app.delete('/api/admin/delete/:id', (req, res) => {
+  const idx = db.shipments.findIndex(s => s.id === req.params.id);
+  if (idx === -1) return res.status(404).json({ error: 'Shipment not found' });
+  db.shipments.splice(idx, 1);
+  saveDB();
+  res.json({ message: 'Shipment deleted.' });
+});
+
+
+// Admin: Undo Delivered
+app.post('/api/admin/undo-delivered/:id', (req, res) => {
+  const s = db.shipments.find(x => x.id === req.params.id);
+  if (!s) return res.status(404).json({ error: 'Not found' });
+  s.status = 'In Transit';
+  s.deliveredAt = null;
+  if (s.checkpoints) {
+    s.checkpoints = s.checkpoints.filter(cp => !cp.isDelivered);
+  }
+  saveDB();
+  res.json({ message: 'Delivery undone.', shipment: s });
 });
 
 app.listen(PORT, () => {
