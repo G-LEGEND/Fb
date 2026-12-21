@@ -12,7 +12,6 @@
     --mint: #e0f2f1;
     --gold: #f2b705;
     --bg: #f2f7f7;
-    --card: #ffffff;
     --text: #172026;
     --muted: #5c6b73;
     --border: #d7e5e4;
@@ -34,14 +33,12 @@
     display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
     position:sticky; top:0; z-index:100; box-shadow:0 2px 10px rgba(0,0,0,0.15);
   }
-  .admin-top h1 { font-size:17px; letter-spacing:0.3px; }
+  .admin-top h1 { font-size:17px; }
   .admin-top nav { display:flex; gap:18px; align-items:center; }
   .admin-top a { color:#d9efee; text-decoration:none; font-weight:bold; font-size:13px; }
-  .admin-top a:hover { color:#fff; }
 
   .container { max-width:1150px; margin:26px auto; padding:0 20px 80px; }
 
-  /* TOP CONTROL BAR */
   .top-action-bar {
     display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
     background:#fff; padding:16px 20px; border-radius:8px; border:1px solid var(--border);
@@ -51,11 +48,8 @@
   .btn-new {
     background:var(--orange); color:#fff; border:none; padding:12px 22px;
     font-weight:bold; font-size:14px; cursor:pointer; border-radius:6px;
-    box-shadow:0 3px 10px rgba(224,90,0,0.25);
   }
-  .btn-new:hover { opacity:0.92; }
 
-  /* COLLAPSIBLE CREATE FORM */
   .create-form-wrap {
     background:#fff; padding:26px; border-radius:8px; border:1px solid var(--border);
     box-shadow:0 4px 16px rgba(0,0,0,0.08); margin-bottom:26px; display:none;
@@ -71,7 +65,7 @@
   label { display:block; font-size:12.5px; font-weight:bold; color:var(--teal); margin-bottom:4px; }
   input, select, textarea { width:100%; padding:10px; border:1px solid var(--border); border-radius:5px; font-size:13.5px; background:#fff; }
   .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px; }
-  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:10px; }
+  .box-line { display:grid; grid-template-columns:1fr 2fr auto; gap:10px; margin-bottom:8px; }
 
   .btn { background:var(--orange); color:#fff; border:none; padding:10px 16px; font-weight:bold; font-size:13px; cursor:pointer; border-radius:5px; margin-top:8px; }
   .btn-teal { background:var(--teal); }
@@ -86,45 +80,44 @@
   }
   .row-item span { flex:1; min-width:180px; }
 
-  .box-line { display:grid; grid-template-columns:1fr 2fr auto; gap:10px; margin-bottom:8px; }
-
-  /* SHIPMENT LIST */
   .list-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
   .list-header h2 { color:var(--teal); font-size:20px; }
   .search-input { padding:10px 14px; border:1px solid var(--border); border-radius:6px; font-size:13.5px; min-width:260px; background:#fff; }
 
   .ship-card {
-    background:#fff; border-radius:8px; margin-bottom:18px;
+    background:#fff; border-radius:8px; margin-bottom:16px;
     box-shadow:0 3px 12px rgba(0,0,0,0.06); border:1px solid var(--border); overflow:hidden;
   }
   .ship-card-header {
     padding:16px 22px; background:#f8fcfc; border-bottom:1px solid var(--border);
     display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
   }
-  .ship-card-header h3 { color:var(--teal); font-size:17px; }
-  .ship-body { padding:20px 22px; }
+  .ship-card-header h3 { color:var(--teal); font-size:16.5px; }
+  .tracking-bar {
+    padding:14px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  }
+  .tracking-code-pill {
+    background:var(--teal); color:var(--gold); padding:8px 16px; border-radius:6px;
+    font-family:monospace; font-size:16px; font-weight:bold; letter-spacing:1px;
+  }
+  .ship-body { padding:18px 22px 22px; border-top:1px solid var(--border); display:none; }
+  .ship-body.open { display:block; }
+
   .info-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; font-size:13.5px; margin-bottom:14px; }
   .info-item b { color:var(--teal); }
-  .tracking-banner {
-    background:var(--teal); color:var(--gold); padding:12px 16px; border-radius:6px;
-    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:14px 0;
-  }
-  .tracking-banner span.code { font-family:monospace; font-size:18px; font-weight:bold; letter-spacing:1px; }
-
   .section-block { margin-top:16px; padding-top:14px; border-top:1px solid var(--border); }
   .section-title { font-size:12.5px; font-weight:bold; color:var(--teal); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; }
 
-  .pill { display:inline-block; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:bold; background:#fff3cd; color:#856404; }
-  .pill.ok { background:#d4edda; color:#155724; }
+  .pill { display:inline-block; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:bold; background:#d4edda; color:#155724; }
   .pill.hold { background:#ffe0b2; color:#8c4a00; }
   .pill.delivered { background:#d1e7dd; color:#0f5132; }
+  .pill.pending { background:#fff3cd; color:#856404; }
 
-  .action-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .action-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
   .hold-banner { background:#fff3cd; color:#856404; padding:10px 14px; border-left:4px solid #f2b705; border-radius:4px; margin:10px 0; font-size:13.5px; }
 
   @media(max-width:800px) {
-    .info-grid { grid-template-columns:1fr 1fr; }
-    .grid-2, .grid-3, .box-line { grid-template-columns:1fr; }
+    .info-grid, .grid-2, .box-line { grid-template-columns:1fr; }
   }
 </style>
 </head>
@@ -153,13 +146,13 @@
     </div>
 
     <div class="container">
-      <!-- TOP BAR WITH ONLY THE GENERATE BUTTON -->
+      <!-- TOP ACTION BAR -->
       <div class="top-action-bar">
         <h2>Shipment &amp; Tracking Management</h2>
         <button class="btn-new" id="toggleFormBtn" onclick="toggleCreateForm()">+ Generate New Tracking</button>
       </div>
 
-      <!-- COLLAPSIBLE MANUAL TRACKING FORM -->
+      <!-- COLLAPSIBLE CREATE FORM -->
       <div class="create-form-wrap" id="createFormWrap">
         <h4>1. Sender Details</h4>
         <div class="grid-2">
@@ -191,7 +184,7 @@
           <div><label>Total Arrival Date &amp; Time*</label><input type="datetime-local" id="arrivalDate"></div>
         </div>
 
-        <h4>6. Border / Location Arrivals</h4>
+        <h4>6. Border / Location Arrivals (Optional at creation)</h4>
         <div class="grid-2">
           <div><label>Border / Location Name</label><input type="text" id="cpLoc" placeholder="e.g. Lagos Port / Canada Border"></div>
           <div><label>Arrival Date &amp; Time</label><input type="datetime-local" id="cpTime"></div>
@@ -204,7 +197,7 @@
 
         <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn" onclick="createManualTracking()">Generate Tracking Number</button>
-          <button class="btn btn-teal" style="background:#6c757d;" onclick="toggleCreateForm()">Cancel</button>
+          <button class="btn btn-sm" style="background:#6c757d;padding:10px 16px;font-size:13px;" onclick="toggleCreateForm()">Cancel</button>
         </div>
         <p id="createOut" style="margin-top:10px;font-weight:bold;font-size:13px;"></p>
       </div>
@@ -222,6 +215,9 @@
   const ADMIN_PASS = 'G-legend001';
   let tempCheckpoints = [];
   let boxLines = [{ name: 'Box 1', desc: '' }];
+  let openBodies = {};
+  let openEdits = {};
+  let editingCp = null;
 
   function tryLogin() {
     if (document.getElementById('adminPass').value === ADMIN_PASS) {
@@ -243,17 +239,11 @@
     const wrap = document.getElementById('createFormWrap');
     const btn = document.getElementById('toggleFormBtn');
     wrap.classList.toggle('open');
-    if (wrap.classList.contains('open')) {
-      btn.textContent = 'Hide Form';
-      wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      btn.textContent = '+ Generate New Tracking';
-    }
+    btn.textContent = wrap.classList.contains('open') ? 'Hide Form' : '+ Generate New Tracking';
   }
 
   function fmt(iso) { return iso ? new Date(iso).toLocaleString() : 'Not set'; }
 
-  // BOX BUILDER
   function renderBoxes() {
     const c = document.getElementById('boxesContainer');
     c.innerHTML = boxLines.map((b, i) => `
@@ -266,7 +256,6 @@
   function addBoxLine() { boxLines.push({ name: 'Box ' + (boxLines.length + 1), desc: '' }); renderBoxes(); }
   function removeBox(i) { if (boxLines.length <= 1) return alert('At least one box required.'); boxLines.splice(i, 1); renderBoxes(); }
 
-  // TEMP CHECKPOINTS
   function addTempCheckpoint() {
     const loc = document.getElementById('cpLoc').value.trim();
     const time = document.getElementById('cpTime').value;
@@ -322,10 +311,24 @@
       renderBoxes(); renderTempCheckpoints();
       document.getElementById('searchBox').value = '';
       await loadShipments();
-      toggleCreateForm(); // collapse the form after generation
+      toggleCreateForm();
     } else {
       out.style.color = 'red'; out.textContent = data.error || 'Error';
     }
+  }
+
+  function toggleTrackingBody(id) {
+    openBodies[id] = !openBodies[id];
+    const body = document.getElementById('shipBody-' + id);
+    const btn = document.getElementById('updBtn-' + id);
+    if (body) body.classList.toggle('open', openBodies[id]);
+    if (btn) btn.textContent = openBodies[id] ? 'Hide Tracking Update' : 'Update Tracking';
+  }
+
+  function toggleEditPanel(id) {
+    openEdits[id] = !openEdits[id];
+    const p = document.getElementById('editPanel-' + id);
+    if (p) p.style.display = openEdits[id] ? 'block' : 'none';
   }
 
   async function loadShipments() {
@@ -340,49 +343,89 @@
     );
 
     const list = document.getElementById('list');
-    if (!filtered.length) { list.innerHTML = '<div class="ship-card"><div class="ship-body">No shipments found.</div></div>'; return; }
+    if (!filtered.length) { list.innerHTML = '<div class="ship-card"><div class="tracking-bar">No shipments found.</div></div>'; return; }
 
     list.innerHTML = filtered.slice().reverse().map(s => {
-      const cpHtml = (s.checkpoints || []).map((cp, i) => `
+      const isApproved = !!s.trackingNumber;
+      const isOpen = !!openBodies[s.id];
+      const isEditOpen = !!openEdits[s.id];
+
+      const cpHtml = (s.checkpoints || []).map((cp, i) => {
+        const isEditing = editingCp && editingCp.id === s.id && editingCp.idx === i;
+        const timeVal = new Date(cp.time).toISOString().slice(0,16);
+        if (isEditing) {
+          return `
+            <div class="row-item" style="flex-direction:column; align-items:stretch; background:#fff; border:2px solid var(--teal); padding:14px;">
+              <label style="margin-top:0;">Border / Location Name</label>
+              <input type="text" id="edit-cp-loc-${s.id}-${i}" value="${cp.location}" style="margin-bottom:10px;">
+              <label>Arrival Date &amp; Time</label>
+              <input type="datetime-local" id="edit-cp-time-${s.id}-${i}" value="${timeVal}">
+              <div class="action-row" style="margin-top:10px;">
+                <button class="btn btn-teal btn-sm" onclick="saveCheckpointEdit('${s.id}', ${i})">Save</button>
+                <button class="btn btn-sm" style="background:#6c757d;" onclick="cancelCheckpointEdit()">Cancel</button>
+              </div>
+            </div>`;
+        }
+        return `
         <div class="row-item">
           <span><b>${cp.location}</b> — ${fmt(cp.time)}</span>
           <button class="btn btn-teal btn-sm" onclick="editCheckpoint('${s.id}', ${i})">Edit</button>
           <button class="btn btn-red btn-sm" onclick="deleteCheckpoint('${s.id}', ${i})">Remove</button>
-        </div>`).join('') || '<div style="background:#e0f2f1;border-left:3px solid #e05a00;padding:10px 12px;border-radius:4px;font-size:13px;color:#0d3b3e;"><b>Processing at Origin Hub — Border Route Pending:</b> Add border arrival points below.</div>';
+        </div>`;
+      }).join('') || '<div style="background:#e0f2f1;border-left:3px solid #e05a00;padding:10px 12px;border-radius:4px;font-size:13px;color:#0d3b3e;"><b>Processing at Origin Hub — Border Route Pending</b></div>';
 
       const boxesHtml = (s.boxes || []).map(b => `<div class="row-item"><span><b>${b.name}:</b> ${b.desc || ''}</span></div>`).join('') || '<p style="font-size:12.5px;color:#777;">No boxes listed.</p>';
 
       return `
       <div class="ship-card">
         <div class="ship-card-header">
-          <h3>${s.sName || s.name} → ${s.rName || 'Receiver'} <small style="color:#666;font-weight:normal;">(${s.id})</small></h3>
-          <span class="pill ${s.status === 'Delivered' ? 'delivered' : s.onHold ? 'hold' : 'ok'}">${s.status}</span>
+          <h3>${s.sName || s.name} → ${s.rName || 'Receiver'}</h3>
+          <span class="pill ${s.status === 'Delivered' ? 'delivered' : s.onHold ? 'hold' : isApproved ? '' : 'pending'}">${s.status}</span>
         </div>
-        <div class="ship-body">
-          <div class="info-grid">
-            <div class="info-item"><b>Sender:</b> ${s.sName || s.name} | ${s.sPhone || s.phone || 'N/A'}</div>
-            <div class="info-item"><b>Receiver:</b> ${s.rName || 'N/A'} | ${s.rPhone || 'N/A'}</div>
-            <div class="info-item"><b>Email:</b> ${s.email || 'Not provided'}</div>
-            <div class="info-item"><b>Pickup:</b> ${s.sAddress || s.pickup || 'N/A'}</div>
-            <div class="info-item"><b>Delivery:</b> ${s.rAddress || s.delivery || 'N/A'}</div>
-            <div class="info-item"><b>Dates:</b> ${fmt(s.pickupDate)} → ${fmt(s.totalDeliveryDate || s.arrivalDate)}</div>
+
+        <div class="tracking-bar">
+          ${isApproved
+            ? `<span class="tracking-code-pill">${s.trackingNumber}</span>`
+            : `<span style="color:#856404;font-weight:bold;">Not approved yet</span>`
+          }
+          <div class="action-row" style="margin-top:0;">
+            ${!isApproved ? `<button class="btn btn-sm" onclick="approveAndGenerate('${s.id}')">Approve & Generate</button>` : ''}
+            <button class="btn btn-teal btn-sm" id="updBtn-${s.id}" onclick="toggleTrackingBody('${s.id}')">${isOpen ? 'Hide Tracking Update' : 'Update Tracking'}</button>
+            <button class="btn btn-sm" style="background:#0d3b3e;" onclick="toggleEditPanel('${s.id}')">${isEditOpen ? 'Close Full Edit' : 'Edit Full Details'}</button>
           </div>
+        </div>
 
-          ${s.trackingNumber ? `
-            <div class="tracking-banner">
-              <span>Tracking Number</span>
-              <span class="code">${s.trackingNumber}</span>
-            </div>
-          ` : ''}
+        <!-- FULL EDIT DETAILS (Hidden unless clicked) -->
+        <div id="editPanel-${s.id}" style="display:${isEditOpen ? 'block' : 'none'};padding:18px 22px;background:#f8fcfc;border-top:1px solid var(--border);">
+          <h4 style="margin-top:0;">Edit Full Shipment Details</h4>
+          <div class="grid-2">
+            <div><label>Sender Name</label><input type="text" id="e-sName-${s.id}" value="${s.sName || s.name || ''}"></div>
+            <div><label>Sender Phone</label><input type="text" id="e-sPhone-${s.id}" value="${s.sPhone || s.phone || ''}"></div>
+          </div>
+          <label style="margin-top:8px;">Pickup Address</label>
+          <input type="text" id="e-sAddress-${s.id}" value="${s.sAddress || s.pickup || ''}">
+          <div class="grid-2">
+            <div><label>Receiver Name</label><input type="text" id="e-rName-${s.id}" value="${s.rName || ''}"></div>
+            <div><label>Receiver Phone</label><input type="text" id="e-rPhone-${s.id}" value="${s.rPhone || ''}"></div>
+          </div>
+          <label style="margin-top:8px;">Delivery Address</label>
+          <input type="text" id="e-rAddress-${s.id}" value="${s.rAddress || s.delivery || ''}">
+          <div class="grid-2">
+            <div><label>Customer Email</label><input type="email" id="e-email-${s.id}" value="${s.email || ''}"></div>
+            <div><label>Tracking Number</label><input type="text" id="e-tracking-${s.id}" value="${s.trackingNumber || ''}"></div>
+          </div>
+          <div class="grid-2">
+            <div><label>Pickup Date &amp; Time</label><input type="datetime-local" id="e-pickup-${s.id}" value="${s.pickupDate ? new Date(s.pickupDate).toISOString().slice(0,16) : ''}"></div>
+            <div><label>Total Delivery Date &amp; Time</label><input type="datetime-local" id="e-deliv-${s.id}" value="${(s.totalDeliveryDate || s.arrivalDate) ? new Date(s.totalDeliveryDate || s.arrivalDate).toISOString().slice(0,16) : ''}"></div>
+          </div>
+          <button class="btn btn-teal btn-sm" style="margin-top:12px;" onclick="saveEdit('${s.id}')">Save Changes</button>
+        </div>
 
+        <!-- TRACKING UPDATE SECTION (Hidden unless clicked) -->
+        <div class="ship-body ${isOpen ? 'open' : ''}" id="shipBody-${s.id}">
           ${s.onHold ? `<div class="hold-banner"><b>ON HOLD:</b> ${s.holdReason || 'Shipment temporarily on hold'}</div>` : ''}
 
-          <div class="section-block">
-            <div class="section-title">Boxes / Packages</div>
-            ${boxesHtml}
-          </div>
-
-          <div class="section-block">
+          <div class="section-block" style="margin-top:0;padding-top:0;border-top:none;">
             <div class="section-title">Border-by-Border Route</div>
             ${cpHtml}
             <div class="grid-2" style="margin-top:10px;">
@@ -404,7 +447,7 @@
                 </div>
               </div>
               <div>
-                <label>Final Delivery</label>
+                <label>Final Delivery &amp; Quick Actions</label>
                 <div class="action-row">
                   ${s.status === 'Delivered'
                     ? `<button class="btn btn-sm" style="background:#b26a00;" onclick="undoDelivered('${s.id}')">Undo Delivered</button>`
@@ -415,33 +458,6 @@
                   <button class="btn btn-red btn-sm" style="background:#7a0000;" onclick="deleteShipment('${s.id}')">Delete</button>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div class="section-block">
-            <button class="btn btn-teal btn-sm" onclick="toggleEdit('${s.id}')">Edit Details</button>
-            <div id="editPanel-${s.id}" style="display:none;margin-top:12px;padding:16px;background:#f8fcfc;border:1px solid var(--border);border-radius:6px;">
-              <div class="grid-2">
-                <div><label>Sender Name</label><input type="text" id="e-sName-${s.id}" value="${s.sName || s.name || ''}"></div>
-                <div><label>Sender Phone</label><input type="text" id="e-sPhone-${s.id}" value="${s.sPhone || s.phone || ''}"></div>
-              </div>
-              <label style="margin-top:8px;">Pickup Address</label>
-              <input type="text" id="e-sAddress-${s.id}" value="${s.sAddress || s.pickup || ''}">
-              <div class="grid-2">
-                <div><label>Receiver Name</label><input type="text" id="e-rName-${s.id}" value="${s.rName || ''}"></div>
-                <div><label>Receiver Phone</label><input type="text" id="e-rPhone-${s.id}" value="${s.rPhone || ''}"></div>
-              </div>
-              <label style="margin-top:8px;">Delivery Address</label>
-              <input type="text" id="e-rAddress-${s.id}" value="${s.rAddress || s.delivery || ''}">
-              <div class="grid-2">
-                <div><label>Customer Email</label><input type="email" id="e-email-${s.id}" value="${s.email || ''}"></div>
-                <div><label>Tracking Number</label><input type="text" id="e-tracking-${s.id}" value="${s.trackingNumber || ''}"></div>
-              </div>
-              <div class="grid-2">
-                <div><label>Pickup Date &amp; Time</label><input type="datetime-local" id="e-pickup-${s.id}" value="${s.pickupDate ? new Date(s.pickupDate).toISOString().slice(0,16) : ''}"></div>
-                <div><label>Total Delivery Date &amp; Time</label><input type="datetime-local" id="e-deliv-${s.id}" value="${(s.totalDeliveryDate || s.arrivalDate) ? new Date(s.totalDeliveryDate || s.arrivalDate).toISOString().slice(0,16) : ''}"></div>
-              </div>
-              <button class="btn btn-teal btn-sm" onclick="saveEdit('${s.id}')">Save Changes</button>
             </div>
           </div>
 
@@ -460,6 +476,16 @@
     }).join('');
   }
 
+  async function approveAndGenerate(id) {
+    const res = await fetch('/api/admin/approve/' + id, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    alert('Tracking: ' + (data.shipment ? data.shipment.trackingNumber : ''));
+    loadShipments();
+  }
+
   async function addCheckpoint(id) {
     const location = document.getElementById('loc-' + id).value.trim();
     const time = document.getElementById('time-' + id).value;
@@ -474,16 +500,26 @@
     await fetch('/api/admin/checkpoint/' + id + '/' + idx, { method: 'DELETE' });
     loadShipments();
   }
-  async function editCheckpoint(id, idx) {
-    const cur = (window._shipCheckpoints && window._shipCheckpoints[id] && window._shipCheckpoints[id][idx]) || null;
-    const newLoc = prompt('Edit border/location name:', cur ? cur.location : '');
-    if (newLoc === null) return;
-    const newTime = prompt('Edit arrival date & time (YYYY-MM-DDTHH:MM):', cur ? new Date(cur.time).toISOString().slice(0,16) : '');
-    if (newTime === null) return;
+  function editCheckpoint(id, idx) {
+    editingCp = { id, idx };
+    loadShipments();
+  }
+  async function saveCheckpointEdit(id, idx) {
+    const locEl = document.getElementById('edit-cp-loc-' + id + '-' + idx);
+    const timeEl = document.getElementById('edit-cp-time-' + id + '-' + idx);
+    if (!locEl || !timeEl) return;
+    const location = locEl.value.trim();
+    const time = timeEl.value;
+    if (!location || !time) return alert('Enter border location and date/time.');
     await fetch('/api/admin/edit-checkpoint/' + id + '/' + idx, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ location: newLoc.trim(), time: newTime })
+      body: JSON.stringify({ location, time })
     });
+    editingCp = null;
+    loadShipments();
+  }
+  function cancelCheckpointEdit() {
+    editingCp = null;
     loadShipments();
   }
   async function setHold(id, hold) {
@@ -533,10 +569,6 @@
   function copyCode(code) { if (!code) return; navigator.clipboard.writeText(code); alert('Copied: ' + code); }
   function copyMsg(id) { navigator.clipboard.writeText(document.getElementById('msg-' + id).value); alert('Message copied.'); }
 
-  function toggleEdit(id) {
-    const panel = document.getElementById('editPanel-' + id);
-    if (panel) panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
-  }
   async function saveEdit(id) {
     const val = (prefix) => {
       const el = document.getElementById(prefix + id);
