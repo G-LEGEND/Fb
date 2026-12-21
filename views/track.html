@@ -83,7 +83,7 @@
     card.style.display = 'block';
     card.innerHTML = '<p>Searching...</p>';
 
-    const res = await fetch('/api/track/' + encodeURIComponent(tn));
+    const res = await fetch('/api/track/' + encodeURIComponent(tn) + '?t=' + Date.now(), { cache: 'no-store' });
     const data = await res.json();
     if (!res.ok) { card.innerHTML = `<p style="color:red;font-weight:bold;">${data.error}</p>`; return; }
 

@@ -175,6 +175,7 @@ app.get('/api/track/:tn', (req, res) => {
   const tn = req.params.tn.trim().toUpperCase();
   const shipment = db.shipments.find(s => s.trackingNumber && s.trackingNumber.toUpperCase() === tn);
   if (!shipment) return res.status(404).json({ error: 'Tracking number not found.' });
+  res.set('Cache-Control', 'no-store');
   res.json(shipment);
 });
 
@@ -681,6 +682,50 @@ app.post('/api/admin/undo-delivered/:id', (req, res) => {
   }
   saveDB();
   res.json({ message: 'Delivery undone.', shipment: s });
+});
+
+
+// Admin: Full edit of shipment details
+app.post('/api/admin/edit/:id', (req, res) => {
+  const s = db.shipments.find(x => x.id === req.params.id);
+  if (!s) return res.status(404).json({ error: 'Shipment not found' });
+
+  const b = req.body;
+  if (b.sName !== undefined) s.sName = b.sName;
+  if (b.name !== undefined) s.name = b.name;
+  if (b.sPhone !== undefined) s.sPhone = b.sPhone;
+  if (b.phone !== undefined) s.phone = b.phone;
+  if (b.sAddress !== undefined) s.sAddress = b.sAddress;
+  if (b.pickup !== undefined) s.pickup = b.pickup;
+  if (b.rName !== undefined) s.rName = b.rName;
+  if (b.rPhone !== undefined) s.rPhone = b.rPhone;
+  if (b.rAddress !== undefined) s.rAddress = b.rAddress;
+  if (b.delivery !== undefined) s.delivery = b.delivery;
+  if (b.email !== undefined) s.email = b.email;
+  if (b.pickupDate !== undefined) s.pickupDate = b.pickupDate;
+  if (b.totalDeliveryDate !== undefined) s.totalDeliveryDate = b.totalDeliveryDate;
+  if (b.trackingNumber !== undefined) s.trackingNumber = b.trackingNumber;
+  if (b.boxes !== undefined) s.boxes = b.boxes;
+  if (b.goods !== undefined) s.goods = b.goods;
+  if (b.checkpoints !== undefined && Array.isArray(b.checkpoints)) s.checkpoints = b.checkpoints;
+
+  saveDB();
+  res.json({ message: 'Shipment updated successfully.', shipment: s });
+});
+
+
+// Admin: Edit existing checkpoint
+app.post('/api/admin/edit-checkpoint/:id/:idx', (req, res) => {
+  const s = db.shipments.find(x => x.id === req.params.id);
+  if (!s || !s.checkpoints) return res.status(404).json({ error: 'Not found' });
+  const idx = Number(req.params.idx);
+  if (!s.checkpoints[idx]) return res.status(404).json({ error: 'Checkpoint not found' });
+  const { location, time } = req.body;
+  if (location) s.checkpoints[idx].location = location;
+  if (time) s.checkpoints[idx].time = time;
+  s.checkpoints.sort((a, b) => new Date(a.time) - new Date(b.time));
+  saveDB();
+  res.json({ message: 'Checkpoint updated.', shipment: s });
 });
 
 app.listen(PORT, () => {

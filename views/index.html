@@ -40,7 +40,7 @@
   .menu-contact { background:var(--teal); color:#fff; padding:20px 26px; display:flex; justify-content:space-between; font-size:16px; }
   .menu-contact a { color:#fff; text-decoration:none; }
 
-  .hero { background:linear-gradient(90deg, rgba(13,59,62,0.9) 40%, rgba(13,59,62,0.25)), url('/images/hero.jpg') center/cover; color:#fff; padding:85px 25px; min-height:420px; display:flex; flex-direction:column; justify-content:center; }
+  .hero { background:#0d3b3e; color:#fff; padding:85px 25px; min-height:420px; display:flex; flex-direction:column; justify-content:center; }
   .hero h1 { font-size:38px; max-width:520px; margin-bottom:14px; }
   .hero p { max-width:480px; line-height:1.6; margin-bottom:22px; }
   .btn { background:var(--orange); color:#fff; padding:12px 22px; text-decoration:none; font-weight:bold; border:none; cursor:pointer; display:inline-block; }
@@ -127,6 +127,48 @@
     .cta-photo, .q-cta-img { width:100%; height:220px; }
     .cta-card, .q-cta-box { position:relative; width:100%; max-width:100%; transform:none; margin-top:-25px; }
   }
+
+  /* ANIMATED HERO SLIDER BACKGROUND */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: #0d3b3e;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 85px 25px;
+  }
+  .hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 1.2s ease-in-out, transform 6s ease-out;
+  }
+  .hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .hero-slides::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(13,59,62,0.92) 40%, rgba(13,59,62,0.25));
+    z-index: 2;
+  }
+  .hero > *:not(.hero-slides) {
+    position: relative;
+    z-index: 3;
+  }
+
 </style>
 </head>
 <body>
@@ -158,6 +200,14 @@
 
   <!-- Hero -->
   <section class="hero">
+
+    <div class="hero-slides">
+      <div class="hero-slide active" style="background-image:url('/images/hero1.jpg');"></div>
+      <div class="hero-slide" style="background-image:url('/images/hero2.jpg');"></div>
+      <div class="hero-slide" style="background-image:url('/images/hero3.jpg');"></div>
+      <div class="hero-slide" style="background-image:url('/images/hero4.jpg');"></div>
+    </div>
+
     
     <div style="display:inline-block;background:rgba(0,0,0,0.45);border-left:4px solid #f2b705;padding:10px 16px;margin-bottom:14px;max-width:520px;font-size:14px;line-height:1.5;color:#fff;">
       <b style="color:#f2b705;">Global Express Partner:</b> Trusted logistics network affiliated with DHL Korea and worldwide express carriers — delivering fast, secure cross-border shipping.
@@ -319,6 +369,19 @@
   
   
   
+
+  // Animated Hero Background Slideshow
+  (function() {
+    const slides = document.querySelectorAll('.hero-slide');
+    if (!slides.length) return;
+    let idx = 0;
+    setInterval(() => {
+      slides[idx].classList.remove('active');
+      idx = (idx + 1) % slides.length;
+      slides[idx].classList.add('active');
+    }, 4500);
+  })();
+
 </script>
 </body>
 </html>
