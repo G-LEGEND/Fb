@@ -50,10 +50,10 @@
   .section h2 { color:var(--teal); font-size:29px; margin-bottom:12px; }
 
   /* 3-line side strip */
-  .booking-strip-wrap { position:fixed; left:0; top:45%; transform:translateY(-50%); z-index:200; }
-  .booking-strip { display:flex; flex-direction:column; gap:4px; }
-  .strip-line { background:var(--teal); color:#fff; font-weight:bold; font-size:13px; padding:12px 16px; cursor:pointer; border-right:4px solid var(--gold); box-shadow:3px 3px 12px rgba(0,0,0,0.25); white-space:nowrap; }
-  .strip-line:hover { background:var(--orange); padding-left:22px; }
+  
+  
+  
+  
 
   /* Booking panel */
   .booking-panel {
@@ -121,7 +121,7 @@
   .q-cta-box h3 { font-size:21px; margin-bottom:18px; }
 
   @media(max-width:780px) {
-    .booking-strip-wrap { display:none; }
+    
     .icon-grid, .news-grid, .cert-grid { grid-template-columns:1fr 1fr; }
     .cta-wrap, .q-cta-wrap { flex-direction:column; }
     .cta-photo, .q-cta-img { width:100%; height:220px; }
@@ -151,77 +151,30 @@
       <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)">Company</div><div class="acc-body"><a href="/about">About Us</a><a href="/contact">Contact Us</a></div></div>
     </div>
     <div class="menu-contact">
-      <div><div>217-497-4283</div><div><a href="mailto:info@fbworldwide.com">info@fbworldwide.com</a></div></div>
+      <div><div>WhatsApp: +1 217-497-4283</div><div></div></div>
       <div style="text-align:right;"><div><a href="/contact">Contact Us</a></div></div>
     </div>
   </div>
 
   <!-- Hero -->
   <section class="hero">
+    
+    <div style="display:inline-block;background:rgba(0,0,0,0.45);border-left:4px solid #f2b705;padding:10px 16px;margin-bottom:14px;max-width:520px;font-size:14px;line-height:1.5;color:#fff;">
+      <b style="color:#f2b705;">Global Express Partner:</b> Trusted logistics network affiliated with DHL Korea and worldwide express carriers — delivering fast, secure cross-border shipping.
+    </div>
+
     <h1>The gold standard for cross-border logistics.</h1>
     <p>Take the stress out of customs clearance and delivery options with FB Worldwide Express Delivery's licensed global logistics solutions.</p>
     <div>
       <a href="/services" class="btn" style="background:#fff;color:var(--teal);margin-right:10px;">Find Out More</a>
-      <button class="btn" onclick="openBooking()">Ship Now</button>
+      <a href="/contact" class="btn">Contact Us</a>
     </div>
   </section>
 
-  <!-- 3-LINE SIDE STRIP -->
-  <div class="booking-strip-wrap">
-    <div class="booking-strip">
-      <div class="strip-line" onclick="openBooking()">Cheapest Booking</div>
-      <div class="strip-line" onclick="openBooking()">Book / Submit Shipment</div>
-      <div class="strip-line" onclick="location.href='/track'">Tracking &amp; More</div>
-    </div>
+  
   </div>
 
-  <div id="bookingOverlay" onclick="closeBooking()" style="position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:850;display:none;"></div>
-
-  <!-- BOOKING PANEL -->
-  <div class="booking-panel" id="bookingPanel">
-    <div class="panel-head">
-      <h3 style="color:var(--teal);font-size:19px;">Bill of Lading / Book Shipment</h3>
-      <button onclick="closeBooking()" style="border:none;background:none;font-size:28px;cursor:pointer;">&times;</button>
-    </div>
-    <form id="shipForm" onsubmit="submitBooking(event)">
-      <h4 style="color:var(--orange);font-size:14px;margin:10px 0 4px;">1. Shipper (Sender) Details</h4>
-      <label>Full Name / Company*</label><input type="text" id="name" required>
-      <label>Email Address* (must include @ and domain, e.g. name@gmail.com)</label><input type="email" id="email" placeholder="e.g. name@gmail.com" required>
-      <label>Phone Number*</label><input type="text" id="phone" required>
-      <label>Pickup Address*</label><input type="text" id="pickup" required>
-
-      <h4 style="color:var(--orange);font-size:14px;margin:14px 0 4px;">2. Consignee (Receiver) Details</h4>
-      <label>Receiver Name / Company*</label><input type="text" id="rName" required>
-      <label>Receiver Phone</label><input type="text" id="rPhone">
-      <label>Delivery Address (City, Country)*</label><input type="text" id="delivery" required>
-
-      <h4 style="color:var(--orange);font-size:14px;margin:14px 0 4px;">3. Cargo / Goods Details</h4>
-      <label>Goods Description*</label><textarea id="goods" required></textarea>
-      <label>Packages / Boxes / Pallets</label><input type="text" id="packages" placeholder="e.g. 3 boxes">
-      <label>Weight (kg)</label><input type="text" id="weight" placeholder="e.g. 25 kg">
-      <label>Dimensions (L x W x H cm)</label><input type="text" id="dimensions" placeholder="e.g. 50x40x30">
-      <label>Declared Value (USD)</label><input type="text" id="value" placeholder="e.g. $1,200">
-      <label>Cargo Type</label>
-      <select id="cargoType"><option>General Cargo</option><option>Fragile</option><option>Perishable</option><option>Dangerous Goods</option><option>High Value / Electronics</option></select>
-      <label>Service Type</label>
-      <select id="serviceType"><option>Air Freight</option><option>Ocean Freight</option><option>Road Freight</option><option>Express Door-to-Door</option></select>
-
-      <h4 style="color:var(--orange);font-size:14px;margin:14px 0 4px;">4. Billing &amp; Options</h4>
-      <label>Who Pays Shipping &amp; Duties?</label>
-      <select id="payer"><option>Sender</option><option>Receiver</option></select>
-      <label>Cargo Insurance?</label>
-      <select id="insurance"><option value="No">No</option><option value="Yes">Yes</option></select>
-      <label>Special Instructions</label>
-      <textarea id="instructions"></textarea>
-      <label style="display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-weight:normal;font-size:12px;color:#111;">
-        <input type="checkbox" id="declare" required style="width:auto;margin-top:3px;">
-        <span>I confirm the goods description is accurate and contain no prohibited items.</span>
-      </label>
-
-      <button type="submit" class="btn" style="width:100%;margin-top:14px;">Submit Bill of Lading</button>
-      <p id="formMsg" style="margin-top:10px;font-weight:bold;font-size:13px;"></p>
-    </form>
-  </div>
+  
 
   <!-- SERVICES SECTION -->
   <section class="section" style="text-align:center;">
@@ -314,7 +267,7 @@
       <div class="cta-card">
         <h3>We specialize in global delivery for you. Grow your business and your reach.</h3>
         <a href="/contact" class="btn-solid">Contact Us</a>
-        <a href="tel:+12174974283" class="btn-outline">217-497-4283</a>
+        <a href="https://wa.me/12174974283" target="_blank" class="btn-outline">WhatsApp: +1 217-497-4283</a>
       </div>
       <div class="cta-photo"></div>
     </div>
@@ -363,46 +316,9 @@
     document.getElementById('menuOverlay').classList.toggle('open');
   }
   function toggleAcc(el) { el.parentElement.classList.toggle('open'); }
-  function openBooking() {
-    document.getElementById('bookingPanel').classList.add('open');
-    document.getElementById('bookingOverlay').style.display = 'block';
-  }
-  function closeBooking() {
-    document.getElementById('bookingPanel').classList.remove('open');
-    document.getElementById('bookingOverlay').style.display = 'none';
-  }
-  async function submitBooking(e) {
-    e.preventDefault();
-    const msg = document.getElementById('formMsg');
-    const emailVal = (document.getElementById('email') ? document.getElementById('email').value : '').trim();
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!emailPattern.test(emailVal)) {
-      msg.style.color = 'red';
-      msg.textContent = 'Invalid email! Please enter a complete email like name@gmail.com';
-      return;
-    }
-    msg.style.color = '#0d3b3e'; msg.textContent = 'Submitting Bill of Lading...';
-    const val = (id) => document.getElementById(id) ? document.getElementById(id).value : '';
-    try {
-      const res = await fetch('/api/shipments', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: val('name'), email: val('email'), phone: val('phone'), pickup: val('pickup'),
-          rName: val('rName'), rPhone: val('rPhone'), delivery: val('delivery'),
-          goods: val('goods'), packages: val('packages'), weight: val('weight'),
-          dimensions: val('dimensions'), value: val('value'),
-          cargoType: val('cargoType'), serviceType: val('serviceType'),
-          payer: val('payer'), insurance: val('insurance'), instructions: val('instructions')
-        })
-      });
-      const data = await res.json();
-      if (res.ok) {
-        msg.style.color = '#1a7f37';
-        msg.textContent = 'Submitted! Bill of Lading ID: ' + data.id + '. Check your email.';
-        document.getElementById('shipForm').reset();
-      } else { msg.style.color = 'red'; msg.textContent = data.error || 'Error'; }
-    } catch (err) { msg.style.color = 'red'; msg.textContent = 'Network error.'; }
-  }
+  
+  
+  
 </script>
 </body>
 </html>

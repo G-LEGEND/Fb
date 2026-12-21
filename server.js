@@ -34,7 +34,7 @@ async function sendMail(to, subject, html) {
   }
   try {
     await transporter.sendMail({
-      from: `"FB Worldwide Express Delivery" <${process.env.NOREPLY_EMAIL || 'fb.info@fbworldwide.com'}>`,
+      from: `"FB Worldwide Express Delivery" <${process.env.NOREPLY_EMAIL || 'fb.'}>`,
       to, subject, html
     });
     console.log(`Email sent to ${to}`);
@@ -70,7 +70,7 @@ function brandedEmail({ title, subtitle, badgeText, bodyHtml, ctaText, ctaUrl })
       <div style="background:#0d3b3e;color:#d9efee;padding:18px 24px;font-size:12px;line-height:1.6;text-align:center;">
         <b>FB Worldwide Express Delivery</b><br>
         1920 St Regis Blvd, Dorval, QC H9P 1H6<br>
-        Phone: 217-497-4283 | info@fbworldwide.com<br>
+        WhatsApp: +1 217-497-4283 | <br>
         Support: support@fbworldwide.com
       </div>
     </div>
@@ -543,10 +543,94 @@ app.get('/services/:slug', (req, res) => {
   <div class="process-section"><h2>${s.processTitle}</h2><div class="process-row">${processHtml}</div></div>
   <h2 class="expert-title">Whatever your freight needs, our team of experts is here to meet your needs.</h2>
   <div class="benefits-grid">${benefitsHtml}</div>
-  <div class="cta-block"><div class="cta-inner"><div class="cta-box"><h3>${s.ctaTitle}</h3><a href="tel:+12174974283" class="b1">Call Us</a><a href="/" class="b2">Send A Test Shipment</a></div><div class="cta-pic" style="background-image:url('${s.img3}');"></div></div></div>
+  <div class="cta-block"><div class="cta-inner"><div class="cta-box"><h3>${s.ctaTitle}</h3><a href="https://wa.me/12174974283" target="_blank" class="b1">Chat on WhatsApp</a><a href="/" class="b2">Send A Test Shipment</a></div><div class="cta-pic" style="background-image:url('${s.img3}');"></div></div></div>
   <div class="faq-section"><div class="faq-inner"><div class="faq-left"><h2>Frequently Asked Questions</h2><a href="/faq">Explore More Questions</a></div><div class="faq-list">${faqsHtml}</div></div></div>
   ${footer}</body></html>`;
   res.send(html);
+});
+
+
+// Admin: Clear tracking
+app.delete('/api/admin/clear/:id', (req, res) => {
+  const shipment = db.shipments.find(s => s.id === req.params.id);
+  if (!shipment) return res.status(404).json({ error: 'Shipment not found' });
+  shipment.trackingNumber = null;
+  shipment.status = 'Pending Approval';
+  shipment.pickupDate = null;
+  shipment.totalDeliveryDate = null;
+  shipment.checkpoints = [];
+  shipment.generatedMessage = '';
+  saveDB();
+  res.json({ message: 'Tracking cleared.', shipment });
+});
+
+
+
+
+
+
+
+// Admin: Direct create tracking WITH border checkpoints saved BEFORE email
+app.post('/api/admin/direct-tracking', async (req, res) => {
+  const { name, email, goods, weight, boxes, pickupDate, totalDeliveryDate, message, checkpoints } = req.body;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^@\s]{2,}$/;
+  if (!name || !email || !goods) return res.status(400).json({ error: 'Name, email, and goods required.' });
+  if (!emailRegex.test(email.trim())) return res.status(400).json({ error: 'Invalid email address.' });
+
+  const trackingNumber = `FBW-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+
+  // Ensure checkpoints are properly structured and sorted
+  const cleanCheckpoints = (Array.isArray(checkpoints) ? checkpoints : [])
+    .filter(cp => cp && cp.location && cp.time)
+    .map(cp => ({ location: String(cp.location).trim(), time: cp.time }))
+    .sort((a, b) => new Date(a.time) - new Date(b.time));
+
+  const newShipment = {
+    id: 'DIR-' + Date.now(),
+    name, company: '', email, phone: '', pickup: '',
+    rName: '', rPhone: '', delivery: '',
+    goods, packages: boxes || '', weight: weight || '', dimensions: '', value: '',
+    cargoType: 'General Cargo', serviceType: 'Express Delivery',
+    payer: 'Sender', insurance: 'No', instructions: '',
+    status: cleanCheckpoints.length ? 'In Transit' : 'Approved - Scheduled',
+    trackingNumber,
+    pickupDate: pickupDate || new Date().toISOString(),
+    totalDeliveryDate: totalDeliveryDate || null,
+    checkpoints: cleanCheckpoints,
+    generatedMessage: message || `Congratulations ${name}! Your shipment tracking number is ${trackingNumber}`,
+    trackingHistory: [],
+    createdAt: new Date().toISOString()
+  };
+
+  // SAVE TO DB FIRST so tracking is immediately live
+  db.shipments.push(newShipment);
+  saveDB();
+
+  const routeLines = cleanCheckpoints.map(cp => `<li><b>${cp.location}</b> — ${new Date(cp.time).toLocaleString()}</li>`).join('');
+  const custom = message || `Congratulations ${name}! Your shipment has been approved and scheduled. Tracking Number: ${trackingNumber}`;
+
+  await sendMail(
+    email,
+    `Congratulations! Your Tracking Number is ${trackingNumber}`,
+    brandedEmail({
+      badgeText: 'SHIPMENT APPROVED',
+      title: `Congratulations, ${name}! Your shipment is approved.`,
+      subtitle: 'Your tracking number and border schedule are now active.',
+      bodyHtml: `
+        <div style="background:#0d3b3e;color:#f2b705;padding:16px;text-align:center;border-radius:6px;font-size:22px;font-weight:bold;letter-spacing:1px;margin-bottom:16px;">
+          ${trackingNumber}
+        </div>
+        <p><b>Goods:</b> ${goods}</p>
+        <p><b>Pickup:</b> ${newShipment.pickupDate ? new Date(newShipment.pickupDate).toLocaleString() : 'TBA'}</p>
+        <p><b>Total Delivery:</b> ${newShipment.totalDeliveryDate ? new Date(newShipment.totalDeliveryDate).toLocaleString() : 'TBA'}</p>
+        ${routeLines ? `<p style="margin-top:12px;"><b>Scheduled Border Checkpoints:</b></p><ul>${routeLines}</ul>` : ''}
+        <div style="background:#f7fbfb;border-left:4px solid #0d3b3e;padding:12px;white-space:pre-wrap;margin-top:12px;">${custom}</div>`,
+      ctaText: 'Track Your Shipment Live',
+      ctaUrl: `${SITE_URL}/track`
+    })
+  );
+
+  res.json({ message: 'Tracking created and email sent.', trackingNumber, shipment: newShipment });
 });
 
 app.listen(PORT, () => {
